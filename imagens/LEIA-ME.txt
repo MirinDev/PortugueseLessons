@@ -1,0 +1,17 @@
+Coloque aqui as imagens das aulas, uma pasta por aula:
+
+    imagens/aula1/cena1.jpg
+    imagens/aula2/foto.png
+
+Na aula, uma parte do tipo "dialogo" (ou "cena") aponta para a imagem assim:
+
+    imagem: "cena1.jpg",
+
+O site procura o arquivo em imagens/<id da aula>/. Se o arquivo não existir,
+a parte mostra um aviso com o caminho exato onde salvar.
+
+Dicas:
+- use .jpg, .png ou .webp
+- nomes sem espaço nem acento (cena1.jpg, cena2.jpg...)
+- para mais de uma imagem na mesma parte: imagem: ["cena1a.jpg", "cena1b.jpg"],
+- no momento nenhuma aula usa imagens

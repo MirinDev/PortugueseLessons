@@ -1,0 +1,294 @@
+/* ============================================================
+   ESTILO DO SITE — quadro-negro
+   Para mudar o visual, comece pelas cores e fontes aqui em cima.
+   ============================================================ */
+:root {
+  --quadro: #1e1f1f;               /* fundo do quadro */
+  --giz: #f2eee3;                  /* texto "escrito a giz" */
+  --giz-suave: #b4b1a6;            /* texto secundário */
+  --linha: rgba(242, 238, 227, .32);
+  --linha-fraca: rgba(242, 238, 227, .14);
+
+  --amarelo: #f6c90e;              /* títulos, destaques */
+  --verde: #43d196;                /* subtítulos, links, acertos */
+  --azul: #7cc4ff;
+  --rosa: #ff9ecb;
+  --vermelho: #ff7a7a;             /* erros */
+
+  --madeira: #7b4a1c;              /* prateleira */
+  --laranja: #ff8f1a;
+
+  --fonte-giz: "Kaushan Script", "Segoe Script", "Brush Script MT", cursive;
+  --fonte-texto: "Nunito", "Segoe UI", system-ui, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--fonte-texto);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--giz);
+  background-color: var(--quadro);
+  /* poeira de giz (ruído) + duas manchas de luz suaves */
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 25% 15%, #2d2e2e 0%, transparent 60%),
+    radial-gradient(ellipse at 85% 75%, #282929 0%, transparent 55%);
+}
+
+a { color: var(--verde); }
+button { font-family: inherit; }
+:focus-visible { outline: 2px solid var(--amarelo); outline-offset: 2px; }
+
+/* ---------- Moldura do quadro ---------- */
+.quadro {
+  flex: 1;
+  margin: 22px 22px 0;
+  padding: 28px 32px 24px;
+  border: 3px double var(--linha);
+}
+.app { max-width: 760px; margin: 0 auto; }
+.tela { display: flex; flex-direction: column; gap: 14px; min-height: calc(100vh - 230px); }
+.escondida { display: none !important; }
+
+/* ---------- Prateleira: giz e apagador ---------- */
+.prateleira {
+  position: relative;
+  height: 76px;
+  margin-top: 22px;
+  background: linear-gradient(to bottom, var(--madeira) 0 30px, var(--laranja) 30px 100%);
+}
+.giz {
+  position: absolute; bottom: 44px; height: 16px; border-radius: 8px;
+}
+.giz-verde   { left: 9vw;  width: 170px; background: #1fd16a; transform: rotate(-9deg); transform-origin: left bottom; }
+.giz-amarelo { left: calc(9vw + 150px); width: 170px; background: #f2c200; }
+.apagador {
+  position: absolute; right: 9vw; bottom: 44px; width: 90px; height: 50px; border-radius: 4px 4px 0 0;
+  background: linear-gradient(#c8383b 0 60%, #f25c5c 60% 70%, #c8383b 70% 78%, #f25c5c 78% 86%, #62e57e 86% 100%);
+}
+
+/* ---------- Títulos (letra de giz) ---------- */
+h1, h2, h3 { font-family: var(--fonte-giz); font-weight: 400; line-height: 1.25; }
+h1 { margin: 0; color: var(--amarelo); font-size: clamp(2rem, 6vw, 3.1rem); }
+h2 { margin: 6px 0 4px; color: var(--amarelo); font-size: 2rem; }
+h3 { margin: 24px 0 6px; color: var(--verde); font-size: 1.45rem; }
+.sub { color: var(--giz-suave); margin: 0 0 6px; }
+
+/* ---------- Cabeçalho do menu ---------- */
+.cabecalho { display: flex; align-items: center; gap: 32px; margin: 4px 0 14px; }
+.bandeira { flex: none; width: 150px; height: auto; }
+.titulo-bloco { flex: 1; text-align: center; }
+.traco { height: 2px; margin: 6px 6%; background: linear-gradient(90deg, transparent, var(--giz) 15%, var(--giz) 85%, transparent); }
+.subtitulo { margin: 0; font-family: var(--fonte-giz); color: var(--verde); font-size: clamp(1.4rem, 4vw, 2rem); }
+
+/* ---------- Menu ---------- */
+.lista { display: grid; gap: 14px; margin-top: 6px; }
+.card {
+  text-align: left; color: var(--giz); background: transparent;
+  border: 2px dashed var(--linha); border-radius: 14px; padding: 14px 18px;
+  font-size: 1rem; cursor: pointer;
+}
+.card:hover { border-color: var(--amarelo); background: rgba(246, 201, 14, .05); }
+.card .tema { display: block; font-size: .78rem; text-transform: uppercase; letter-spacing: .8px; color: var(--verde); }
+.card strong { display: block; margin: 2px 0; font-family: var(--fonte-giz); font-weight: 400; font-size: 1.4rem; color: var(--amarelo); }
+.card small { color: var(--giz-suave); font-size: .92rem; }
+.card .ok { float: right; color: var(--verde); font-weight: 700; }
+
+/* Faixa de avisos (erros de digitação nos arquivos de aula) */
+.avisos {
+  background: rgba(246, 201, 14, .12); border: 1px solid var(--amarelo);
+  border-radius: 8px; padding: 10px 14px; font-size: .9rem;
+}
+.avisos ul { margin: 6px 0 0; padding-left: 20px; }
+
+/* ---------- Topo da aula ---------- */
+.topo { display: flex; justify-content: space-between; align-items: center; }
+.link { background: none; border: none; color: var(--verde); cursor: pointer; font-size: 1rem; padding: 0; }
+.link:hover { text-decoration: underline; }
+.contador { color: var(--giz-suave); font-size: .9rem; }
+.barra { height: 6px; background: var(--linha-fraca); border-radius: 4px; overflow: hidden; }
+#progresso { height: 100%; width: 0; background: var(--amarelo); border-radius: 4px; transition: width .3s; }
+
+/* ---------- Conteúdo ---------- */
+.conteudo { flex: 1; }
+.conteudo ul, .conteudo ol { padding-left: 22px; }
+.conteudo li { margin: 4px 0; }
+
+.nota {
+  margin-top: 16px; padding: 10px 14px; font-size: .95rem;
+  background: rgba(67, 209, 150, .09); border-left: 4px solid var(--verde); border-radius: 0 8px 8px 0;
+}
+.rascunho {
+  margin-bottom: 10px; padding: 8px 12px; font-size: .88rem;
+  background: rgba(246, 201, 14, .12); border: 1px solid var(--amarelo); border-radius: 8px;
+}
+.erro-bloco {
+  margin: 10px 0; padding: 10px 14px; color: #ffd3d3;
+  background: rgba(255, 122, 122, .14); border: 1px solid var(--vermelho); border-radius: 8px;
+}
+
+/* ---------- Frases do dia a dia ---------- */
+.frases { display: grid; gap: 10px; margin-top: 10px; }
+.frase {
+  --cor: var(--amarelo);
+  padding: 8px 16px; background: rgba(255, 255, 255, .04);
+  border-left: 4px solid var(--cor); border-radius: 0 12px 12px 0;
+}
+.frase:nth-child(4n+2) { --cor: var(--azul); }
+.frase:nth-child(4n+3) { --cor: var(--verde); }
+.frase:nth-child(4n+4) { --cor: var(--rosa); }
+.frase-pt { font-size: 1.35rem; font-weight: 600; }
+.frase-en { color: var(--giz-suave); }
+.frase-nota { margin-top: 2px; font-size: .88rem; color: var(--giz-suave); font-style: italic; }
+
+/* ---------- Tabelas ---------- */
+.tabela-scroll { overflow-x: auto; }
+table { width: 100%; margin: 10px 0; border-collapse: collapse; }
+th, td { padding: 8px 12px; text-align: left; border: 1px solid var(--linha); }
+th { font-size: .85rem; letter-spacing: .4px; color: var(--verde); background: rgba(255, 255, 255, .05); }
+th small { display: block; font-weight: 400; color: var(--giz-suave); }
+th a { font-size: .8rem; font-weight: 400; }
+td a { font-size: .85rem; }
+.verbo-nome { font-size: 1.1rem; color: var(--giz); }
+.terminacao { color: var(--amarelo); }
+tr.igual td { color: var(--giz-suave); }
+.igual-dica { margin-left: 4px; font-size: .75rem; color: var(--giz-suave); }
+
+/* ---------- Cena / diálogo ---------- */
+.cena-imagens { display: grid; gap: 10px; margin: 8px 0; }
+.cena-img { display: block; width: 100%; height: auto; border-radius: 10px; border: 2px solid var(--linha); }
+.img-faltando {
+  padding: 28px 16px; text-align: center; color: var(--giz-suave); font-size: .95rem;
+  border: 2px dashed var(--linha); border-radius: 10px;
+}
+.img-faltando .icone { font-size: 2rem; }
+.img-faltando code { display: inline-block; margin-top: 6px; padding: 2px 8px; border-radius: 6px; background: rgba(255, 255, 255, .08); color: var(--giz); }
+.legenda { margin: 4px 0 12px; color: var(--giz-suave); font-size: .92rem; font-style: italic; }
+
+.transcricao { margin-top: 10px; overflow: hidden; border: 2px solid var(--linha); border-radius: 12px; }
+.transcricao-barra {
+  display: flex; justify-content: space-between; align-items: center; padding: 10px 14px;
+  background: rgba(255, 255, 255, .05); border-bottom: 1px solid var(--linha);
+}
+.fala {
+  position: relative; padding: 10px 56px 10px 14px;
+  border-left: 4px solid var(--cor, var(--amarelo)); border-bottom: 1px solid var(--linha-fraca);
+}
+.fala:last-child { border-bottom: none; }
+.fala.cor0 { --cor: var(--amarelo); }
+.fala.cor1 { --cor: var(--azul); }
+.fala.cor2 { --cor: var(--verde); }
+.fala.cor3 { --cor: var(--rosa); }
+.quem { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: var(--cor); }
+.texto-pt { font-size: 1.2rem; }
+.trad { display: none; margin-top: 2px; color: var(--giz-suave); font-size: .95rem; }
+.transcricao.todas .trad, .fala.aberta .trad { display: block; }
+.btn-trad {
+  position: absolute; right: 10px; top: 10px; padding: 3px 8px; cursor: pointer;
+  color: var(--giz); background: transparent; font-size: .75rem; font-weight: 700;
+  border: 1px solid var(--linha); border-radius: 6px;
+}
+.btn-trad:hover { border-color: var(--amarelo); color: var(--amarelo); }
+
+/* ---------- Botões ---------- */
+.nav { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; }
+.btn {
+  padding: 10px 22px; font-size: 1rem; font-weight: 700; cursor: pointer;
+  color: #232323; background: var(--amarelo);
+  border: none; border-radius: 10px; box-shadow: 0 3px 0 #b8940a;
+}
+.btn:hover { filter: brightness(1.08); }
+.btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #b8940a; }
+.btn:disabled { color: rgba(242, 238, 227, .38); background: rgba(242, 238, 227, .1); box-shadow: none; cursor: not-allowed; filter: none; transform: none; }
+.btn.secundario { color: var(--giz); background: transparent; border: 2px solid var(--linha); box-shadow: none; }
+.btn.secundario:hover:not(:disabled) { border-color: var(--amarelo); }
+.btn.secundario:disabled { border-color: var(--linha-fraca); background: transparent; }
+.btn.pequeno { padding: 8px 16px; font-size: .95rem; }
+
+/* ---------- Exercícios ---------- */
+.rotulo { font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .8px; color: var(--verde); }
+.pergunta { margin: 6px 0 14px; font-size: 1.35rem; }
+.opcoes { display: grid; gap: 10px; }
+.opcao {
+  padding: 12px 16px; font-size: 1.05rem; text-align: left; cursor: pointer;
+  color: var(--giz); background: transparent;
+  border: 2px solid var(--linha); border-radius: 12px;
+}
+.opcao:hover:not(:disabled) { border-color: var(--amarelo); }
+.opcao.selecionada { border-color: var(--amarelo); background: rgba(246, 201, 14, .14); }
+.opcao.certa { border-color: var(--verde); background: rgba(67, 209, 150, .16); color: var(--giz); }
+.opcao.errada { border-color: var(--vermelho); background: rgba(255, 122, 122, .14); color: var(--giz); }
+
+.lacuna {
+  width: 10ch; margin: 0 4px; padding: 4px 8px; text-align: center; font: inherit; font-size: 1.15rem;
+  color: var(--amarelo); background: rgba(255, 255, 255, .05);
+  border: none; border-bottom: 2px solid var(--amarelo); border-radius: 4px 4px 0 0;
+}
+.lacuna:disabled { color: var(--verde); border-bottom-color: var(--verde); }
+.dica-verbo { font-size: .95rem; color: var(--giz-suave); }
+.acoes { display: flex; gap: 10px; margin-top: 14px; }
+
+.feedback { display: none; margin-top: 14px; padding: 10px 14px; border-radius: 0 8px 8px 0; }
+.feedback.mostrar { display: block; }
+.feedback.ok { color: #cdf7e4; background: rgba(67, 209, 150, .15); border-left: 4px solid var(--verde); }
+.feedback.erro { color: #ffd3d3; background: rgba(255, 122, 122, .14); border-left: 4px solid var(--vermelho); }
+
+/* Ordenar as palavras */
+.ordem-resposta {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 60px; padding: 8px 4px;
+  border-bottom: 2px dashed var(--linha);
+}
+.ordem-resposta:empty::before { content: "Tap the words below to build the sentence…"; color: var(--giz-suave); }
+.ordem-resposta.certa { border-bottom: 2px solid var(--verde); }
+.ordem-banco { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.ficha {
+  padding: 8px 14px; font-size: 1.1rem; cursor: pointer;
+  color: var(--giz); background: transparent; border: 2px solid var(--linha); border-radius: 10px;
+}
+.ficha:hover:not(:disabled) { border-color: var(--amarelo); }
+.ficha.colocada { color: var(--amarelo); border-color: var(--amarelo); }
+.ordem-resposta.certa .ficha { color: var(--verde); border-color: var(--verde); }
+
+/* Ligar pares */
+.ligar { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.ligar-col { display: grid; align-content: start; gap: 10px; }
+
+/* ---------- Palavras com definição ---------- */
+.pal { border-bottom: 2px dotted rgba(246, 201, 14, .75); cursor: help; }
+.pal.leve { border-bottom-color: transparent; }   /* nas transcrições e frases: sem sublinhado até passar o mouse */
+.pal:hover { background: rgba(246, 201, 14, .18); border-bottom-color: var(--amarelo); }
+
+.tooltip {
+  position: fixed; z-index: 10; max-width: 340px; padding: 10px 14px;
+  font-size: .9rem; line-height: 1.4; color: var(--giz); background: #262828;
+  border: 2px solid var(--linha); border-radius: 10px; box-shadow: 0 6px 24px rgba(0, 0, 0, .55);
+}
+.tt-cab { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; margin-bottom: 2px; }
+.tt-cab b { color: var(--amarelo); font-size: 1.05rem; }
+.tt-link { font-size: .8rem; white-space: nowrap; }
+.tt-info { color: var(--giz-suave); }
+.tt-classe { margin-top: 4px; color: var(--verde); font-style: italic; }
+.tooltip ol { margin: 2px 0 4px; padding-left: 20px; }
+
+/* ---------- Celular ---------- */
+@media (max-width: 600px) {
+  body { font-size: 1rem; }
+  .quadro { margin: 10px 10px 0; padding: 16px 14px 18px; }
+  .tela { min-height: calc(100vh - 190px); }
+  .cabecalho { flex-direction: column; gap: 10px; }
+  .bandeira { width: 110px; }
+  h2 { font-size: 1.7rem; }
+  .ligar { gap: 10px; }
+  .opcao { padding: 10px 12px; font-size: 1rem; }
+  .prateleira { height: 62px; margin-top: 14px; background: linear-gradient(to bottom, var(--madeira) 0 24px, var(--laranja) 24px 100%); }
+  .giz, .apagador { bottom: 38px; }
+  .giz-verde { left: 5vw; width: 90px; }
+  .giz-amarelo { left: calc(5vw + 80px); width: 90px; }
+  .apagador { right: 5vw; width: 64px; height: 38px; }
+}
