@@ -281,6 +281,8 @@ function abrirDialogoCompleto(d, ctx, destaques) {
   document.body.appendChild(fundo);
   document.body.classList.add("modal-aberto");
   fechar.focus();
+  const alvo = corpo.querySelector(".fala.marcada");
+  if (alvo && alvo.scrollIntoView) alvo.scrollIntoView({ block: "center" });
 }
 
 // "origem": mostra, numa tela de explicação, a(s) frase(s) do diálogo de onde o assunto saiu.
@@ -288,31 +290,37 @@ function abrirDialogoCompleto(d, ctx, destaques) {
 //   origem: [["Bom dia!", "Good morning!"], ["Tudo bem?", "How are you?"]]   (várias)
 function desenharOrigem(p, c, ctx) {
   if (!p.origem) return;
-  const lista = Array.isArray(p.origem[0]) ? p.origem : [p.origem];
   const { caixa, chat } = criarCaixaConversa(p.origemRotulo || "From the dialogue");
   caixa.classList.add("origem");
-  lista.forEach(([pt, en, es], n) => criarFala(chat, { pt, en, es, ordem: n, ctx, destaque: true }));
-  c.appendChild(caixa);
 
-  // botão(ões) para abrir o diálogo inteiro de onde as frases saíram
-  const achados = [];
-  lista.forEach(([pt]) => {
+  // posição de cada frase no(s) diálogo(s) da aula: mantém a cronologia
+  const todos = dialogosDaAula(ctx.aula);
+  const itens = linhasDeOrigem(p).map(([pt, en, es], n) => {
     const d = acharDialogo(ctx.aula, pt, p.origemDialogo);
-    if (d && !achados.includes(d)) achados.push(d);
+    const alvo = limparTexto(pt);
+    const pos = d ? d.falas.findIndex((f) => Array.isArray(f) && limparTexto(f[1]).includes(alvo)) : -1;
+    return { pt, en, es, d, ordem: (d ? todos.indexOf(d) : 999) * 1000 + (pos < 0 ? 999 : pos), n };
+  }).sort((x, y) => x.ordem - y.ordem || x.n - y.n);
+
+  itens.forEach((it, n) => {
+    criarFala(chat, { pt: it.pt, en: it.en, es: it.es, ordem: n, ctx, destaque: true });
+    if (it.d) {
+      const btn = el("button", "ref-dialogo", `↳ from “${it.d.titulo}”: see it in the dialogue`);
+      btn.type = "button";
+      btn.onclick = () => abrirDialogoCompleto(it.d, ctx, [it.pt]);
+      chat.appendChild(btn);
+    }
   });
-  achados.forEach((d) => {
-    const btn = el("button", "btn-dialogo", `💬 Open the full dialogue: ${d.titulo}`);
-    btn.type = "button";
-    btn.onclick = () => abrirDialogoCompleto(d, ctx, lista.map(([pt]) => pt));
-    caixa.appendChild(btn);
-  });
+  c.appendChild(caixa);
 }
 
+// Verbo irregular: só um asterisco discreto (a explicação aparece ao passar o mouse e no rodapé da conjugação)
 function seloIrregular(ref, forcado) {
-  const texto = forcado === true ? (ref && ref.irreg) || "irregular" : forcado;
-  if (!texto && !(ref && ref.irreg)) return null;
-  const selo = el("span", "selo-irregular", "irregular");
-  selo.title = (typeof texto === "string" && texto) || (ref && ref.irreg) || "irregular verb";
+  const detalhe = (typeof forcado === "string" && forcado) || (ref && ref.irreg) || "";
+  if (!detalhe && forcado !== true) return null;
+  const selo = el("span", "selo-irregular", "*");
+  selo.title = `irregular verb${detalhe ? ": " + detalhe.replace(/^(very )?irregular:?\s*/i, "") : ""}`;
+  selo.setAttribute("aria-label", "irregular verb");
   return selo;
 }
 
@@ -324,7 +332,19 @@ function desenharVerbosDaCena(p, c, ctx) {
   ["Infinitive", "Who", "Form", "English", "Español", "Check"].forEach((n) => cab.appendChild(el("th", "", n)));
   t.appendChild(cab);
 
-  p.verbos.forEach(([forma, quem, infinitivo, significado]) => {
+  // ordem: infinitivo (na ordem em que aparece) → eu / você / a gente / vocês
+  const primeiro = {};
+  p.verbos.forEach((v) => { if (!(v[2] in primeiro)) primeiro[v[2]] = Object.keys(primeiro).length; });
+  const posto = (q) => {
+    const x = String(q).toLowerCase().trim();
+    if (x === "eu") return 0;
+    if (x.startsWith("a gente")) return 2;
+    if (x.startsWith("vocês") || x.startsWith("eles") || x.startsWith("elas")) return 3;
+    return 1;                                    // você, ele, ela, o senhor, nomes...
+  };
+  const ordenados = [...p.verbos].sort((x, y) => primeiro[x[2]] - primeiro[y[2]] || posto(x[1]) - posto(y[1]));
+
+  ordenados.forEach(([forma, quem, infinitivo, significado]) => {
     const ref = (typeof VERBOS_REF !== "undefined" && VERBOS_REF[infinitivo]) || {};
     const tr = el("tr");
     const tdInf = el("td");
@@ -504,6 +524,7 @@ BLOCOS.conjugacao = {
       });
       caixa.appendChild(t);
       cartao.appendChild(caixa);
+      if (selo) cartao.appendChild(el("p", "rodape-irregular", `* ${selo.title}`));
       c.appendChild(cartao);
     });
 

@@ -9,7 +9,7 @@ registrarAula({
   idioma: "pt",
   tema: "Verbs and plans",
   titulo: "Lesson 3: Have, go, do, want and plans",
-  descricao: "Plans with the futuro composto (ir + infinitive), going places (pra, ao, no, em), ter, fazer, -er/-ir verbs, querer/poder and connectors.",
+  descricao: "Plans with the futuro perifrástico (ir + infinitive, including negatives), going places (pra, ao, no, em), ter, fazer, -er/-ir verbs, querer/poder and connectors.",
 
   partes: [
 
@@ -23,16 +23,16 @@ registrarAula({
         ["Olga", "Eu vou pra casa dos meus pais. A gente vai fazer um churrasco! Eu faço a salada.", "I'm going to my parents' house. We're going to have a barbecue! I'll make the salad."],
         ["ALU", "Que legal! E no domingo?", "How nice! And on Sunday?"],
         ["Olga", "No domingo eu vou à praia. E você?", "On Sunday I'm going to the beach. And you?"],
-        ["ALU", "Eu vou estudar. Eu tenho prova na segunda.", "I'm going to study. I have a test on Monday."],
+        ["ALU", "Eu vou estudar. Eu não vou sair, porque eu tenho prova na segunda.", "I'm going to study. I'm not going out, because I have a test on Monday."],
       ],
       verbos: [
-        ["vai", "você", "ir", "to go"],
         ["vou", "eu", "ir", "to go"],
+        ["vai", "você", "ir", "to go"],
         ["vai", "a gente", "ir", "to go"],
         ["faço", "eu", "fazer", "to do / to make"],
         ["tenho", "eu", "ter", "to have"],
       ],
-      nota: "<b>Fazer um churrasco</b> = to have a barbecue (lit. “to make”). <b>A gente vai fazer</b> = “we are going to make/have”.",
+      nota: "<b>Fazer um churrasco</b> = to have a barbecue (lit. “to make”). <b>A gente vai fazer</b> = “we are going to make/have”. <b>Eu não vou sair</b> = “I'm not going out”: <b>não</b> goes before <b>ir</b>.",
     },
 
     {
@@ -52,18 +52,21 @@ registrarAula({
 
     {
       tipo: "tabela",
-      titulo: "Plans: the futuro composto",
-      origem: [["O que você vai fazer no fim de semana?", "What are you going to do this weekend?"], ["A gente vai fazer um churrasco!", "We're going to have a barbecue!"], ["Eu vou estudar.", "I'm going to study."]],
-      intro: "To talk about the future in everyday Portuguese, use <b>ir</b> + a verb in the infinitive. This is called the <b>futuro composto</b> (compound future). Portuguese has another future, the <b>futuro simples</b> (with its own endings), which comes in a later lesson.",
+      titulo: "Plans: the futuro perifrástico",
+      origem: [["O que você vai fazer no fim de semana?", "What are you going to do this weekend?"], ["A gente vai fazer um churrasco!", "We're going to have a barbecue!"], ["Eu vou estudar.", "I'm going to study."], ["Eu não vou sair, porque eu tenho prova na segunda.", "I'm not going out, because I have a test on Monday."], ["Eu não vou sair hoje.", "I'm not going out today."]],
+      intro: "To talk about the future in everyday Portuguese, use <b>ir</b> + a verb in the infinitive. This is called the <b>futuro perifrástico</b> (periphrastic future: a verb phrase instead of a single verb). Portuguese also has the <b>futuro simples</b> (one word with its own endings, like <i>falarei</i>), which comes in a later lesson. To say “not”, put <b>não</b> before <b>ir</b>.",
       colunas: ["Português", "English", "Español"],
       linhas: [
         ["{{Eu vou}} estudar.", "I am going to study.", "Voy a estudiar."],
         ["O que {{você vai}} fazer?", "What are you going to do?", "¿Qué vas a hacer?"],
         ["{{A gente vai}} fazer um churrasco!", "We are going to have a barbecue!", "¡Vamos a hacer un asado!"],
         ["{{Vocês vão}} viajar?", "Are you (all) going to travel?", "¿Ustedes van a viajar?"],
-        ["{{Eu não vou}} trabalhar.", "I am not going to work.", "No voy a trabajar."],
+        ["{{Eu não vou}} sair.", "I am not going to go out.", "No voy a salir."],
+        ["{{Você não vai}} trabalhar?", "Aren't you going to work?", "¿No vas a trabajar?"],
+        ["{{A gente não vai}} viajar.", "We are not going to travel.", "No vamos a viajar."],
+        ["{{Vocês não vão}} estudar?", "Aren't you (all) going to study?", "¿No van a estudiar?"],
       ],
-      nota: "Only <b>ir</b> changes (<b>vou, vai, vão</b>); the second verb stays in the infinitive. To say “not”, put <b>não</b> before <b>ir</b>. In Spanish it is the same idea (<i>voy a estudiar</i>), without the “a”.",
+      nota: "Only <b>ir</b> changes (<b>vou, vai, vão</b>); the second verb stays in the infinitive. Negative: <b>não + ir + verb</b>. In Spanish it is the same idea (<i>voy a estudiar</i>, <i>no voy a salir</i>), with an extra “a”.",
     },
 
     {
@@ -97,6 +100,15 @@ registrarAula({
     },
 
     {
+      tipo: "ordenar",
+      rotulo: "Practice",
+      pergunta: "Say: “Tomorrow I'm not going to work.”",
+      palavras: ["Amanhã", "eu", "não", "vou", "trabalhar."],
+      alternativas: ["Eu não vou trabalhar amanhã."],
+      explicacao: "{{não}} + {{vou}} + infinitive: Amanhã eu não vou trabalhar."
+    },
+
+    {
       tipo: "escolha",
       rotulo: "Practice",
       pergunta: "Complete: “O que vocês ___ fazer no sábado?”",
@@ -114,7 +126,7 @@ registrarAula({
         ["Laurie", "Alô, Olga! Onde você está?", "Hello, Olga! Where are you?"],
         ["Olga", "Eu estou em casa. E você?", "I'm at home. And you?"],
         ["Laurie", "Eu estou no mercado. Daqui a pouco eu vou pra sua casa.", "I'm at the supermarket. In a little while I'm going to your place."],
-        ["Olga", "Que bom! Você pode ir na padaria antes?", "Great! Can you go by the bakery first?"],
+        ["Olga", "Que bom! Eu não vou sair hoje. Você pode ir na padaria antes?", "Great! I'm not going out today. Can you go by the bakery first?"],
         ["Laurie", "Posso, sim! Eu vou agora.", "Sure! I'm going now."],
       ],
       verbos: [
@@ -178,21 +190,24 @@ registrarAula({
     {
       tipo: "dialogo",
       titulo: "Do you have brothers or sisters?",
-      legenda: "Two friends talk about their families.",
+      legenda: "Two friends talk about their families and their homes.",
       falas: [
         ["Olga", "Você tem irmãos?", "Do you have brothers or sisters?"],
         ["Ttrolki", "Tenho, sim. Eu tenho dois irmãos. E você?", "Yes, I do. I have two brothers. And you?"],
         ["Olga", "Eu só tenho uma irmã.", "I only have one sister."],
         ["Ttrolki", "E na sua casa? Vocês têm cachorro?", "And at your place? Do you (all) have a dog?"],
-        ["Olga", "Não, mas a gente tem um gato.", "No, but we have a cat."],
+        ["Olga", "Não, mas a gente tem um gato. E na sua casa?", "No, but we have a cat. And at your place?"],
+        ["Ttrolki", "Na minha casa tem cachorro, sim! Tem dois cachorros e tem um papagaio.", "At my place there is a dog, yes! There are two dogs and there is a parrot."],
+        ["Olga", "Tem um papagaio? Que legal!", "There's a parrot? How cool!"],
       ],
       verbos: [
-        ["tem", "você", "ter", "to have"],
         ["tenho", "eu", "ter", "to have"],
-        ["têm", "vocês", "ter", "to have"],
+        ["tem", "você", "ter", "to have"],
         ["tem", "a gente", "ter", "to have"],
+        ["têm", "vocês", "ter", "to have"],
+        ["tem", "(there is)", "ter", "there is / there are"],
       ],
-      nota: "<b>Só</b> = only. <b>Tenho, sim</b> = “Yes, I do”: the verb alone is a full answer. <b>Não, mas…</b> = “No, but…”. <b>False friend:</b> Spanish <i>cachorro</i> means “puppy”, but in Portuguese <b>cachorro</b> is a dog of any age (Spanish <i>perro</i>).",
+      nota: "<b>Só</b> = only. <b>Tenho, sim</b> = “Yes, I do”: the verb alone is a full answer. <b>Não, mas…</b> = “No, but…”. <b>Tem cachorro?</b> = “Is there a dog?”: here <b>tem</b> means “there is”. <b>False friend:</b> Spanish <i>cachorro</i> means “puppy”, but in Portuguese <b>cachorro</b> is a dog of any age (Spanish <i>perro</i>).",
     },
 
     {
@@ -208,68 +223,76 @@ registrarAula({
             ["Vocês *têm* carro?", "Do you (all) have a car?"],
           ] },
       ],
-      nota: "In Brazil, <b>tem</b> also means “there is/are”: <b>Tem café?</b> = Is there coffee?"
+    },
+
+    {
+      tipo: "frases",
+      titulo: "Tem = there is / there are",
+      origem: [["Na minha casa tem cachorro, sim!", "At my place there is a dog, yes!"], ["Tem dois cachorros e tem um papagaio.", "There are two dogs and there is a parrot."]],
+      intro: "In Brazil, <b>ter</b> is also how you say “there is / there are”. The form is always <b>tem</b>, for one thing or many.",
+      itens: [
+        ["Na minha casa tem cachorro.", "There is a dog at my place.", "{{tem}} = there is."],
+        ["Tem dois cachorros.", "There are two dogs.", "Still {{tem}}, even with a plural. In Spanish: {{hay}}."],
+        ["Tem café?", "Is there any coffee?", "A question is the same word: {{Tem…?}}"],
+        ["Não tem café.", "There is no coffee.", "Negative: {{não tem}}."],
+      ],
     },
 
     {
       tipo: "dialogo",
-      titulo: "Lunch at work",
-      legenda: "Two coworkers at lunch, and later back at their desks.",
+      titulo: "At the restaurant",
+      legenda: "Laurie and Olga order dinner. Kirisita is the waiter.",
       falas: [
-        ["ALU", "Você come carne todo dia?", "Do you eat meat every day?"],
-        ["Kirisita", "Não, só às vezes. Eu sempre como arroz com feijão, mas eu nunca como peixe.", "No, only sometimes. I always eat rice and beans, but I never eat fish."],
-        ["ALU", "Eu como carne todo dia!", "I eat meat every day!"],
-        ["Kirisita", "Nossa! Deixa que eu abro a porta.", "Wow! Let me open the door."],
-        ["ALU", "Obrigado!", "Thank you!"],
-        "Later, back at their desks",
-        ["Kirisita", "Hoje eu tenho muito trabalho. Eu escrevo vários e-mails todo dia.", "Today I have a lot of work. I write several emails every day."],
-        ["ALU", "Eu também escrevo vários e-mails.", "I also write several emails."],
+        ["Kirisita", "Boa noite! O que vocês vão querer?", "Good evening! What are you (all) going to want?"],
+        ["Laurie", "Eu gosto de lasanha, então eu vou querer a lasanha.", "I like lasagna, so I'm going to have the lasagna."],
+        ["Olga", "Eu não como carne. Tem alguma opção vegetariana?", "I don't eat meat. Is there a vegetarian option?"],
+        ["Kirisita", "Tem, sim! Tem uma salada e um risoto.", "Yes, there is! There's a salad and a risotto."],
+        ["Olga", "Eu vou querer o risoto.", "I'm going to have the risotto."],
+        ["Kirisita", "E pra beber?", "And to drink?"],
+        ["Laurie", "Eu bebo só água. E você, Olga?", "I only drink water. And you, Olga?"],
+        ["Olga", "Eu vou querer um suco. Tem suco de laranja?", "I'm going to have a juice. Is there orange juice?"],
+        ["Kirisita", "Não tem de laranja, mas tem de maracujá.", "There's no orange, but there's passion fruit."],
+        ["Olga", "Pode ser de maracujá!", "Passion fruit is fine!"],
       ],
       verbos: [
-        ["come", "você", "comer", "to eat"],
+        ["gosto", "eu", "gostar", "to like"],
         ["como", "eu", "comer", "to eat"],
-        ["abro", "eu", "abrir", "to open"],
-        ["escrevo", "eu", "escrever", "to write"],
-        ["tenho", "eu", "ter", "to have"],
+        ["bebo", "eu", "beber", "to drink"],
+        ["vão", "vocês", "ir", "to go"],
+        ["vou", "eu", "ir", "to go"],
+        ["tem", "(there is)", "ter", "there is / there are"],
       ],
-      nota: "<b>Com</b> = with (<b>arroz com feijão</b>). <b>Vários</b> = several. <b>Deixa que eu abro</b> = “let me open it”: a friendly way to offer help.",
+      nota: "<b>Vou querer…</b> = “I'll have…”: the usual way to order. <b>Pode ser</b> = “that works / that's fine”. <b>Maracujá</b> = passion fruit. <b>Eu gosto de lasanha</b>: remember <b>gostar + de</b>.",
     },
 
     {
       tipo: "conjugacao",
-      titulo: "Comer, escrever, abrir",
-      origem: [["Você come carne todo dia?", "Do you eat meat every day?"], ["Deixa que eu abro a porta.", "Let me open the door."], ["Eu escrevo vários e-mails todo dia.", "I write several emails every day."]],
-      intro: "Until now you used <b>-ar</b> verbs (falar, morar). Verbs in <b>-er</b> and <b>-ir</b> use <b>-o</b> for eu, <b>-e</b> for você and <b>-em</b> for vocês. Regular -ar: falo, fala, falam. Regular -er/-ir: como, come, comem.",
+      titulo: "Comer and beber",
+      origem: [["Eu não como carne.", "I don't eat meat."], ["Eu bebo só água.", "I only drink water."]],
+      intro: "Until now you used <b>-ar</b> verbs (falar, morar). Verbs in <b>-er</b> use <b>-o</b> for eu, <b>-e</b> for você and <b>-em</b> for vocês. Regular -ar: falo, fala, falam. Regular -er: como, come, comem. Verbs in <b>-ir</b> (like <i>abrir</i>: abro, abre, abrem) work the same way in these forms.",
       verbos: [
         { infinitivo: "comer", significado: "to eat",
           formas: { eu: "como", voce: "come", voces: "comem" },
           exemplos: [
-            ["Eu *como* arroz.", "I eat rice."],
+            ["Eu *como* arroz com feijão.", "I eat rice and beans."],
             ["Você *come* carne?", "Do you eat meat?"],
           ] },
-        { infinitivo: "escrever", significado: "to write",
-          formas: { eu: "escrevo", voce: "escreve", voces: "escrevem" },
+        { infinitivo: "beber", significado: "to drink",
+          formas: { eu: "bebo", voce: "bebe", voces: "bebem" },
           exemplos: [
-            ["Eu *escrevo* um e-mail.", "I write an email."],
-            ["Vocês *escrevem* bem.", "You (all) write well."],
-          ] },
-        { infinitivo: "abrir", significado: "to open",
-          formas: { eu: "abro", voce: "abre", voces: "abrem" },
-          exemplos: [
-            ["Eu *abro* a porta.", "I open the door."],
-            ["Ele *abre* a janela.", "He opens the window."],
+            ["Eu *bebo* água.", "I drink water."],
+            ["Vocês *bebem* café?", "Do you (all) drink coffee?"],
           ] },
       ],
     },
 
     {
-      tipo: "escolha",
+      tipo: "completar",
       rotulo: "Practice",
-      pergunta: "Complete: “Vocês ___ muito bem.” (escrever)",
-      opcoes: ["escrevo", "escreve", "escrevem", "escrever"],
-      correta: "escrevem",
-      dica: "Vocês uses -em.",
-      explicacao: "Vocês escrevem."
+      frase: "Eu ___ só água.",
+      dica: "beber",
+      resposta: "bebo",
+      explicacao: "{{Eu bebo}}: regular -er verb, -o for eu."
     },
 
     {
@@ -279,19 +302,6 @@ registrarAula({
       dica: "morar",
       resposta: "mora",
       explicacao: "{{A gente}} takes the {{você}} form: a gente {{mora}}."
-    },
-
-    {
-      tipo: "frases",
-      titulo: "How often?",
-      origem: [["Eu sempre como arroz com feijão, mas eu nunca como peixe.", "I always eat rice and beans, but I never eat fish."], ["Não, só às vezes.", "No, only sometimes."], ["Eu como carne todo dia!", "I eat meat every day!"]],
-      itens: [
-        ["Eu sempre como arroz com feijão.", "I always eat rice and beans.", "{{sempre}} = always."],
-        ["Só às vezes.", "Only sometimes.", "{{às vezes}} = sometimes."],
-        ["Eu nunca como peixe.", "I never eat fish.", "{{nunca}} = never. With {{nunca}} you do not need {{não}}."],
-        ["Eu como carne todo dia!", "I eat meat every day!", "{{todo dia}} = every day."],
-      ],
-      nota: "These words go close to the verb: <b>Eu sempre como…</b>, <b>Eu nunca como…</b>",
     },
 
     {
@@ -350,12 +360,13 @@ registrarAula({
     {
       tipo: "frases",
       titulo: "Connectors",
-      origem: [["Eu quero, mas hoje eu não posso, porque eu tenho aula.", "I want to, but today I can't, because I have class."], ["Então que tal amanhã?", "Then how about tomorrow?"]],
+      origem: [["Eu quero, mas hoje eu não posso, porque eu tenho aula.", "I want to, but today I can't, because I have class."], ["Então que tal amanhã?", "Then how about tomorrow?"], ["Não tem de laranja, mas tem de maracujá.", "There's no orange, but there's passion fruit."], ["Eu gosto de lasanha, então eu vou querer a lasanha.", "I like lasagna, so I'm going to have the lasagna."]],
       itens: [
         ["Eu quero, mas hoje eu não posso.", "I want to, but today I can't.", "{{mas}} = but."],
         ["Eu não posso, porque eu tenho aula.", "I can't, because I have class.", "{{porque}} = because."],
         ["Então que tal amanhã?", "Then how about tomorrow?", "{{então}} = then / so. {{Que tal…?}} = how about…?"],
-        ["Eu sempre como arroz com feijão, mas eu nunca como peixe.", "I always eat rice and beans, but I never eat fish.", "{{mas}} again: it joins two contrasting ideas."],
+        ["Não tem de laranja, mas tem de maracujá.", "There's no orange, but there's passion fruit.", "{{mas}} again: it joins two contrasting ideas."],
+        ["Eu gosto de lasanha, então eu vou querer a lasanha.", "I like lasagna, so I'm going to have the lasagna.", "{{então}} also means “so”."],
       ],
     },
 
@@ -374,11 +385,11 @@ registrarAula({
       titulo: "Summary",
       texto: `
         <ul>
-          <li><b>Futuro composto</b>: <b>ir</b> + infinitive. Eu vou estudar. A gente vai fazer um churrasco!</li>
-          <li><b>ir</b>: vou, vai, vão. <b>ter</b>: tenho, tem, têm. <b>fazer</b>: faço, faz, fazem. All irregular.</li>
+          <li><b>Futuro perifrástico</b>: <b>ir</b> + infinitive. Eu vou estudar. A gente vai fazer um churrasco! Negative: <b>não + ir + verb</b>: Eu não vou sair.</li>
+          <li><b>ir</b>: vou, vai, vão. <b>ter</b>: tenho, tem, têm. <b>fazer</b>: faço, faz, fazem. All irregular. <b>Tem</b> also means “there is / there are”.</li>
           <li>Places: <b>pra / ao / à / no / na</b> after ir, <b>em / no / na</b> for where you are.</li>
-          <li><b>-er/-ir</b> verbs: como, come, comem. <b>querer</b> / <b>poder</b> + infinitive.</li>
-          <li>Natural little words: <b>só</b>, <b>sim</b>, <b>Não, mas…</b>, <b>Que tal…?</b>, <b>Deixa que eu…</b>.</li>
+          <li><b>-er</b> verbs: como, come, comem; bebo, bebe, bebem. <b>querer</b> / <b>poder</b> + infinitive.</li>
+          <li>Natural little words: <b>só</b>, <b>sim</b>, <b>Não, mas…</b>, <b>Que tal…?</b>, <b>Vou querer…</b>, <b>Pode ser</b>.</li>
           <li>Connectors: mas, porque, então.</li>
         </ul>
         <p>Press <b>Finish</b> to complete the lesson.</p>`

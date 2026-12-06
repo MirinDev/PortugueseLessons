@@ -417,3 +417,20 @@ table.conj th small { display: block; margin-top: 2px; font-weight: 600; color: 
 .modal-fechar { padding: 6px 12px; cursor: pointer; font: inherit; font-weight: 700; color: var(--giz); background: transparent; border: 2px solid var(--linha); border-radius: 999px; }
 .modal-corpo { padding: 12px 16px 18px; overflow-y: auto; }
 body.modal-aberto { overflow: hidden; }
+
+/* asterisco de verbo irregular: discreto */
+.selo-irregular {
+  padding: 0; border-radius: 0; background: none; color: var(--laranja);
+  font-size: 1.1em; font-weight: 800; letter-spacing: 0; text-transform: none; vertical-align: super; line-height: 1;
+}
+.verbo-topo .selo-irregular { font-size: 1.6rem; }
+.rodape-irregular { margin: 4px 2px 0; font-size: .82rem; color: var(--giz-suave); }
+.rodape-irregular::first-letter { color: var(--laranja); font-weight: 800; }
+
+/* referência logo abaixo de cada balão de exemplo */
+.ref-dialogo {
+  align-self: flex-start; margin: -4px 0 6px 14px; padding: 2px 4px; cursor: pointer;
+  font: inherit; font-size: .8rem; color: var(--verde); background: none; border: none; text-align: left;
+  text-decoration: underline dotted; text-underline-offset: 3px;
+}
+.ref-dialogo:hover { text-decoration-style: solid; }
