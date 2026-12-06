@@ -32,6 +32,7 @@ registrarAula({
     {
       tipo: "teoria",
       titulo: "Title of this part",
+      origem: ["Bom dia! Tudo bem?", "Good morning! How are you?"],   // opcional: a frase do diálogo de onde veio (serve em teoria, frases, tabela e conjugacao)
       texto: `
         <p>Write the explanation here with {{palavras}} you want to be clickable.</p>
         <div class="nota">A highlighted tip.</div>`

@@ -147,6 +147,15 @@ h3 { margin: 24px 0 6px; color: var(--verde); font-size: 1.45rem; }
 .frase-en { color: var(--giz-suave); }
 .frase-nota { margin-top: 2px; font-size: .88rem; color: var(--giz-suave); font-style: italic; }
 
+/* ---------- Exemplos de conjugação ---------- */
+.exemplos { display: grid; gap: 16px; margin-top: 6px; }
+.exemplos-verbo { display: grid; gap: 6px; }
+.etiqueta-verbo { font-family: var(--fonte-giz); font-size: 1.2rem; color: var(--verde); }
+.etiqueta-verbo small { font-family: var(--fonte-texto); font-size: .85rem; color: var(--giz-suave); }
+.frase.exemplo { --cor: var(--verde); padding: 5px 14px; }
+.frase.exemplo .frase-pt { font-size: 1.15rem; }
+.destaque { color: var(--amarelo); font-weight: 700; }
+
 /* ---------- Tabelas ---------- */
 .tabela-scroll { overflow-x: auto; }
 table { width: 100%; margin: 10px 0; border-collapse: collapse; }
@@ -170,31 +179,69 @@ tr.igual td { color: var(--giz-suave); }
 .img-faltando .icone { font-size: 2rem; }
 .img-faltando code { display: inline-block; margin-top: 6px; padding: 2px 8px; border-radius: 6px; background: rgba(255, 255, 255, .08); color: var(--giz); }
 .legenda { margin: 4px 0 12px; color: var(--giz-suave); font-size: .92rem; font-style: italic; }
+/* o "cenário" do diálogo: uma etiqueta logo abaixo do título */
+.legenda.cenario {
+  display: inline-block; margin: 2px 0 14px; padding: 4px 16px; font-style: normal; color: var(--giz);
+  border: 1px dashed var(--linha); border-radius: 999px;
+}
+.legenda.cenario::before { content: "📍 "; }
 
-.transcricao { margin-top: 10px; overflow: hidden; border: 2px solid var(--linha); border-radius: 12px; }
-.transcricao-barra {
-  display: flex; justify-content: space-between; align-items: center; padding: 10px 14px;
-  background: rgba(255, 255, 255, .05); border-bottom: 1px solid var(--linha);
+.transcricao { margin-top: 4px; }
+.transcricao-barra { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+.transcricao-barra strong { font-family: var(--fonte-giz); font-weight: 400; font-size: 1.35rem; color: var(--verde); }
+.pilula {
+  padding: 5px 16px; font-size: .85rem; font-weight: 700; cursor: pointer;
+  color: var(--giz); background: transparent; border: 2px solid var(--linha); border-radius: 999px;
 }
-.fala {
-  position: relative; padding: 10px 56px 10px 14px;
-  border-left: 4px solid var(--cor, var(--amarelo)); border-bottom: 1px solid var(--linha-fraca);
-}
-.fala:last-child { border-bottom: none; }
+.pilula:hover, .pilula[aria-pressed="true"] { border-color: var(--amarelo); color: var(--amarelo); }
+
+/* balões de chat */
+.chat { display: flex; flex-direction: column; gap: 16px; padding: 2px 0 8px; }
+.fala { --cor: var(--amarelo); display: flex; align-items: flex-end; gap: 10px; }
+.fala.dir { flex-direction: row-reverse; }
 .fala.cor0 { --cor: var(--amarelo); }
 .fala.cor1 { --cor: var(--azul); }
 .fala.cor2 { --cor: var(--verde); }
 .fala.cor3 { --cor: var(--rosa); }
-.quem { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: var(--cor); }
-.texto-pt { font-size: 1.2rem; }
-.trad { display: none; margin-top: 2px; color: var(--giz-suave); font-size: .95rem; }
+.avatar {
+  flex: none; width: 42px; height: 42px; display: grid; place-items: center;
+  font-family: var(--fonte-giz); font-size: 1.35rem; line-height: 1; color: var(--cor);
+  background: rgba(255, 255, 255, .05); border: 2px solid var(--cor); border-radius: 50%;
+}
+.balao {
+  position: relative; max-width: min(84%, 560px); padding: 8px 58px 12px 16px;
+  background: rgba(255, 255, 255, .06);
+  background: color-mix(in srgb, var(--cor) 11%, transparent);
+  border: 2px solid rgba(255, 255, 255, .28);
+  border-color: color-mix(in srgb, var(--cor) 55%, transparent);
+  border-radius: 18px;
+}
+.fala.esq .balao { border-bottom-left-radius: 4px; }
+.fala.dir .balao { border-bottom-right-radius: 4px; }
+.balao.clicavel { cursor: pointer; }
+.balao.clicavel:hover { border-color: var(--cor); }
+.quem { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .7px; color: var(--cor); }
+.texto-pt { font-size: 1.3rem; line-height: 1.45; }
+.trad {
+  display: none; margin-top: 8px; padding-top: 6px; border-top: 1px dashed var(--linha);
+  font-size: .98rem; font-style: italic; color: var(--giz-suave);
+}
 .transcricao.todas .trad, .fala.aberta .trad { display: block; }
 .btn-trad {
-  position: absolute; right: 10px; top: 10px; padding: 3px 8px; cursor: pointer;
-  color: var(--giz); background: transparent; font-size: .75rem; font-weight: 700;
-  border: 1px solid var(--linha); border-radius: 6px;
+  position: absolute; right: 10px; top: 10px; padding: 2px 9px; cursor: pointer;
+  font-size: .75rem; font-weight: 700; color: var(--giz); background: transparent;
+  border: 1px solid var(--linha); border-radius: 999px;
 }
-.btn-trad:hover { border-color: var(--amarelo); color: var(--amarelo); }
+.btn-trad:hover, .btn-trad[aria-expanded="true"] { border-color: var(--cor); color: var(--cor); }
+.nota-balao { margin-top: 3px; font-size: .88rem; font-style: italic; color: var(--giz-suave); }
+.fala.solo .balao { max-width: min(100%, 620px); }
+.fala.solo .balao.clicavel { padding-top: 10px; }
+
+/* "From the dialogue": a frase de onde o assunto saiu */
+.transcricao.origem { margin: 10px 0 16px; padding: 10px 14px 4px; border: 1px dashed var(--linha); border-radius: 14px; }
+.transcricao.origem .transcricao-barra { margin-bottom: 10px; }
+.transcricao.origem .transcricao-barra strong::before { content: "💬 "; font-family: var(--fonte-texto); }
+.transcricao.origem .chat { gap: 10px; }
 
 /* ---------- Botões ---------- */
 .nav { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; }
@@ -292,3 +339,81 @@ tr.igual td { color: var(--giz-suave); }
   .giz-amarelo { left: calc(5vw + 80px); width: 90px; }
   .apagador { right: 5vw; width: 64px; height: 38px; }
 }
+
+@media (max-width: 600px) {
+  .avatar { width: 34px; height: 34px; font-size: 1.1rem; }
+  .fala { gap: 8px; }
+  .balao { max-width: calc(100% - 44px); padding-right: 52px; }
+  .fala.solo .balao { max-width: 100%; }
+  .texto-pt { font-size: 1.15rem; }
+}
+
+/* ---------- Seção de vários diálogos (abas) ---------- */
+.abas { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 18px; }
+.aba {
+  padding: 6px 14px; font-size: .88rem; font-weight: 700; cursor: pointer; text-align: left;
+  color: var(--giz); background: transparent; border: 2px solid var(--linha); border-radius: 999px;
+}
+.aba:hover { border-color: var(--verde); }
+.aba[aria-selected="true"] { color: var(--quadro); background: var(--amarelo); border-color: var(--amarelo); }
+.titulo-dialogo { margin: 0 0 6px; font-family: var(--fonte-giz); font-weight: 400; font-size: 1.5rem; color: var(--amarelo); }
+
+/* passagem de tempo no diálogo: "Later that day" */
+.pausa {
+  display: flex; align-items: center; gap: 12px; margin: 10px 0 4px;
+  font-size: .85rem; font-style: italic; color: var(--giz-suave);
+}
+.pausa::before, .pausa::after { content: ""; flex: 1; border-top: 1px dashed var(--linha); }
+
+/* tradução em duas línguas dentro do balão */
+.linha-trad { margin-top: 2px; }
+.linha-trad .lang {
+  display: inline-block; min-width: 1.9em; margin-right: 4px; padding: 0 5px; border-radius: 6px;
+  font-size: .68rem; font-weight: 800; letter-spacing: .05em; text-align: center;
+  color: var(--quadro); background: var(--giz-suave);
+}
+/* conjugação: um cartão por verbo */
+.verbo-cartao { margin: 14px 0 20px; }
+.verbo-topo { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: 6px; }
+.verbo-topo small { color: var(--giz-suave); }
+table.conj td.lado { color: var(--giz-suave); font-size: .92rem; }
+
+/* o botão EN · ES não pode cobrir o texto de balões curtos */
+.balao.clicavel { padding-right: 84px; }
+@media (max-width: 600px) {
+  .balao.clicavel { padding-right: 84px; }
+  .tabela-scroll th, .tabela-scroll td { padding: 8px 6px; font-size: .9rem; }
+}
+
+/* verbo irregular */
+.selo-irregular {
+  display: inline-block; padding: 1px 8px; border-radius: 999px; cursor: help;
+  font-size: .72rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase;
+  color: var(--quadro); background: var(--laranja);
+}
+.verbo-topo .verbo-nome { font-family: var(--fonte-giz); font-size: 2rem; line-height: 1; color: var(--amarelo); }
+table.conj th small { display: block; margin-top: 2px; font-weight: 600; color: var(--giz-suave); text-transform: none; letter-spacing: 0; }
+
+/* abrir o diálogo inteiro (na tela de explicação) */
+.btn-dialogo {
+  display: block; width: 100%; margin: 4px 0 12px; padding: 8px 12px; cursor: pointer; text-align: left;
+  font: inherit; font-size: .9rem; font-weight: 700; color: var(--verde);
+  background: transparent; border: 1px dashed var(--verde); border-radius: 10px;
+}
+.btn-dialogo:hover { background: rgba(67, 209, 150, .12); }
+.fala.marcada .balao { box-shadow: 0 0 0 2px var(--amarelo); }
+
+/* mini janela com o diálogo completo */
+.modal-fundo {
+  position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center;
+  padding: 16px; background: rgba(0, 0, 0, .65);
+}
+.modal {
+  display: flex; flex-direction: column; width: min(680px, 100%); max-height: 88vh;
+  background: var(--quadro); border: 2px solid var(--linha); border-radius: 16px; box-shadow: 0 12px 40px rgba(0,0,0,.6);
+}
+.modal-topo { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--linha-fraca); }
+.modal-topo h3 { margin: 0; font-family: var(--fonte-giz); font-weight: 400; font-size: 1.4rem; color: var(--amarelo); }
+.modal-fechar { padding: 6px 12px; cursor: pointer; font: inherit; font-weight: 700; color: var(--giz); background: transparent; border: 2px solid var(--linha); border-radius: 999px; }
+.modal-corpo { padding: 12px 16px 18px; overflow-y: auto; }
+body.modal-aberto { overflow: hidden; }

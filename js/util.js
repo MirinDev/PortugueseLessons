@@ -71,3 +71,14 @@ function embaralharDiferente(lista) {
   for (let t = 0; t < 10 && lista.length > 1 && r.every((x, i) => x === lista[i]); t++) r = embaralhar(lista);
   return r;
 }
+
+// Igual a marcarPalavras, mas o que estiver entre *asteriscos* sai em destaque (amarelo).
+// Usado nos exemplos de conjugação:  "Eu *falo* inglês."
+function marcarComDestaque(texto, idioma, leve = false) {
+  return String(texto)
+    .split(/\*(.+?)\*/)
+    .map((parte, n) => n % 2
+      ? `<b class="destaque">${marcarPalavras(parte, idioma, leve)}</b>`
+      : marcarPalavras(parte, idioma, leve))
+    .join("");
+}

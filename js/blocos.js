@@ -25,6 +25,7 @@ BLOCOS.teoria = {
   campos: ["titulo", "texto"],
   desenhar(p, c, ctx) {
     c.appendChild(el("h2", "", p.titulo));
+    desenharOrigem(p, c, ctx);
     c.appendChild(elHTML("div", "texto", formatar(p.texto, ctx.idioma)));
   },
 };
@@ -45,15 +46,10 @@ BLOCOS.frases = {
     c.appendChild(el("h2", "", p.titulo));
     if (p.intro) c.appendChild(elHTML("p", "", formatar(p.intro, ctx.idioma)));
 
-    const lista = el("div", "frases");
-    p.itens.forEach(([pt, en, nota]) => {
-      const cartao = el("div", "frase");
-      cartao.appendChild(elHTML("div", "frase-pt", marcarPalavras(pt, ctx.idioma, true)));
-      cartao.appendChild(el("div", "frase-en", en));
-      if (nota) cartao.appendChild(elHTML("div", "frase-nota", formatar(nota, ctx.idioma)));
-      lista.appendChild(cartao);
-    });
-    c.appendChild(lista);
+    desenharOrigem(p, c, ctx);
+    const { caixa, chat } = criarCaixaConversa("Phrases");
+    p.itens.forEach(([pt, en, nota, es], n) => criarFala(chat, { pt, en, nota, es, ordem: n, ctx }));
+    c.appendChild(caixa);
 
     if (p.nota) c.appendChild(elHTML("div", "nota", formatar(p.nota, ctx.idioma)));
   },
@@ -72,6 +68,7 @@ BLOCOS.tabela = {
   },
   desenhar(p, c, ctx) {
     c.appendChild(el("h2", "", p.titulo));
+    desenharOrigem(p, c, ctx);
     if (p.intro) c.appendChild(elHTML("p", "", formatar(p.intro, ctx.idioma)));
 
     const caixa = el("div", "tabela-scroll");
@@ -122,38 +119,201 @@ function desenharImagens(p, c, ctx) {
     arquivos.forEach((a) => caixa.appendChild(figura(a, ctx.aula.id, p.legenda || p.titulo)));
     c.appendChild(caixa);
   }
-  if (p.legenda) c.appendChild(el("p", "legenda", p.legenda));
+  // sem imagem, a legenda funciona como "cenário" do diálogo (uma etiqueta com 📍)
+  if (p.legenda) c.appendChild(el("p", arquivos.length ? "legenda" : "legenda cenario", p.legenda));
 }
 
-function desenharTranscricao(p, c, ctx) {
-  const caixa = el("div", "transcricao");
+// Preferência "mostrar todas as traduções": lembrada no navegador (quando ele deixa).
+const CHAVE_TRADUCOES = "mostrarTraducoes";
+// As traduções começam SEMPRE escondidas (nada é lembrado entre visitas).
+try { localStorage.removeItem(CHAVE_TRADUCOES); } catch (e) { /* sem problema */ }
+function lerPreferenciaTraducoes() { return false; }
+function salvarPreferenciaTraducoes() { /* de propósito: não guarda nada */ }
 
+// ---------- balões de conversa (usados por diálogos, frases, exemplos e "origem") ----------
+// Uma caixa com a barra (título + botão "mostrar todas as traduções") e a lista de balões.
+function criarCaixaConversa(rotulo) {
+  const caixa = el("div", "transcricao");
   const barra = el("div", "transcricao-barra");
-  barra.appendChild(el("strong", "", "Transcript"));
-  const todas = el("button", "link", "Show all translations");
+  barra.appendChild(el("strong", "", rotulo));
+  const todas = el("button", "pilula");
+  todas.type = "button";
+  const rotular = () => {
+    const ligado = caixa.classList.contains("todas");
+    todas.textContent = ligado ? "Hide all translations" : "Show all translations";
+    todas.setAttribute("aria-pressed", String(ligado));
+  };
+  caixa.classList.toggle("todas", lerPreferenciaTraducoes());
+  rotular();
   todas.onclick = () => {
-    const abertas = caixa.classList.toggle("todas");
-    todas.textContent = abertas ? "Hide all translations" : "Show all translations";
+    const ligado = caixa.classList.toggle("todas");
+    salvarPreferenciaTraducoes(ligado);
+    rotular();
   };
   barra.appendChild(todas);
   caixa.appendChild(barra);
+  const chat = el("div", "chat");
+  caixa.appendChild(chat);
+  return { caixa, chat };
+}
 
-  const quemFalou = [];   // ordem em que cada personagem aparece (cada um ganha uma cor)
-  p.falas.forEach(([quem, texto, traducao]) => {
-    if (!quemFalou.includes(quem)) quemFalou.push(quem);
-    const linha = el("div", "fala cor" + (quemFalou.indexOf(quem) % 4));
-    linha.appendChild(el("div", "quem", quem));
-    linha.appendChild(elHTML("div", "texto-pt", marcarPalavras(texto, ctx.idioma, true)));
-    if (traducao) {
-      linha.appendChild(el("div", "trad", traducao));
-      const btn = el("button", "btn-trad", "EN");
-      btn.title = "Show / hide the English translation";
-      btn.onclick = () => linha.classList.toggle("aberta");
-      linha.appendChild(btn);
+// Espanhol: vem de js/referencias.js (ES_FRASES: "frase em português" → "frase en español"),
+// ou direto na fala (4º item) / na frase (4º item) / no exemplo (3º item).
+function buscarEspanhol(pt) {
+  if (typeof ES_FRASES === "undefined") return "";
+  const chave = String(pt).replace(/\*\*|\*|\{\{|\}\}/g, "").trim();
+  return ES_FRASES[chave] || "";
+}
+
+// Um balão. o = { quem?, pt, en?, es?, nota?, ordem, ctx, destaque?, lado? }
+//   com "quem": avatar + nome, alternando esquerda/direita (diálogo)
+//   sem "quem": balão simples à esquerda, só mudando a cor (frases soltas)
+function criarFala(chat, o) {
+  const cor = o.ordem % 4;
+  const lado = o.lado || (o.quem ? (o.ordem % 2 === 0 ? "esq" : "dir") : "esq");
+  const linha = el("div", `fala cor${cor} ${lado}${o.quem ? "" : " solo"}${o.marcada ? " marcada" : ""}`);
+
+  if (o.quem) {
+    const avatar = el("div", "avatar", o.quem.trim().charAt(0).toUpperCase());
+    avatar.setAttribute("aria-hidden", "true");
+    linha.appendChild(avatar);
+  }
+
+  const balao = el("div", "balao");
+  if (o.quem) balao.appendChild(el("div", "quem", o.quem));
+  const marcar = o.destaque ? marcarComDestaque : marcarPalavras;
+  balao.appendChild(elHTML("div", "texto-pt", marcar(o.pt, o.ctx.idioma, true)));
+  if (o.nota) balao.appendChild(elHTML("div", "nota-balao", formatar(o.nota, o.ctx.idioma)));
+
+  const es = o.es || buscarEspanhol(o.pt);
+  if (o.en || es) {
+    const trad = el("div", "trad");
+    if (o.en) trad.appendChild(elHTML("div", "linha-trad", `<span class="lang">EN</span> ${escapar(o.en)}`));
+    if (es) trad.appendChild(elHTML("div", "linha-trad", `<span class="lang">ES</span> ${escapar(es)}`));
+    balao.appendChild(trad);
+    const btn = el("button", "btn-trad", o.en && es ? "EN · ES" : (o.en ? "EN" : "ES"));
+    btn.type = "button";
+    btn.title = "Show / hide the translation";
+    btn.setAttribute("aria-expanded", "false");
+    const alternar = () => btn.setAttribute("aria-expanded", String(linha.classList.toggle("aberta")));
+    btn.onclick = (e) => { e.stopPropagation(); alternar(); };
+    // tocar no balão também abre a tradução (menos nas palavras, que mostram a definição)
+    balao.classList.add("clicavel");
+    balao.onclick = (e) => { if (!e.target.closest(".pal, a, button")) alternar(); };
+    balao.appendChild(btn);
+  }
+  linha.appendChild(balao);
+  chat.appendChild(linha);
+}
+
+// Diálogo: cada personagem tem uma cor e um avatar com a inicial do nome;
+// o 1º fala à esquerda, o 2º à direita, o 3º à esquerda de novo...
+function desenharTranscricao(p, c, ctx, destaques = []) {
+  const { caixa, chat } = criarCaixaConversa("Dialogue");
+  const quemFalou = [];
+  p.falas.forEach((fala) => {
+    if (typeof fala === "string") {          // "Later that day": marca a passagem de tempo
+      chat.appendChild(el("div", "pausa", fala));
+      return;
     }
-    caixa.appendChild(linha);
+    const [quem, texto, traducao, espanhol] = fala;
+    if (!quemFalou.includes(quem)) quemFalou.push(quem);
+    const marcada = destaques.some((d) => limparTexto(texto).includes(limparTexto(d)));
+    criarFala(chat, { quem, pt: texto, en: traducao, es: espanhol, ordem: quemFalou.indexOf(quem), ctx, marcada });
   });
   c.appendChild(caixa);
+}
+
+
+// ---------- "origem": achar e abrir o diálogo completo ----------
+function limparTexto(t) { return String(t).replace(/\*\*|\*|\{\{|\}\}/g, "").replace(/\s+/g, " ").trim(); }
+
+function linhasDeOrigem(p) {
+  if (!p || !p.origem) return [];
+  return Array.isArray(p.origem[0]) ? p.origem : [p.origem];
+}
+
+// diálogos da aula (blocos "dialogo"/"cena" com falas)
+function dialogosDaAula(aula) {
+  return ((aula && aula.partes) || []).filter((x) => x && Array.isArray(x.falas) && x.titulo);
+}
+
+// o 1º diálogo que contém a frase (ou o que o autor indicou em origemDialogo)
+function acharDialogo(aula, pt, preferido) {
+  const alvo = limparTexto(pt);
+  const lista = dialogosDaAula(aula);
+  const ordem = preferido ? [...lista.filter((d) => d.titulo === preferido), ...lista.filter((d) => d.titulo !== preferido)] : lista;
+  return ordem.find((d) => d.falas.some((f) => Array.isArray(f) && limparTexto(f[1]).includes(alvo))) || null;
+}
+
+let ultimoFoco = null;
+function abrirDialogoCompleto(d, ctx, destaques) {
+  ultimoFoco = document.activeElement;
+  const fundo = el("div", "modal-fundo");
+  const caixa = el("div", "modal");
+  caixa.setAttribute("role", "dialog");
+  caixa.setAttribute("aria-modal", "true");
+  caixa.setAttribute("aria-label", d.titulo);
+
+  const topo = el("div", "modal-topo");
+  topo.appendChild(el("h3", "", d.titulo));
+  const fechar = el("button", "modal-fechar", "✕ Close");
+  fechar.type = "button";
+  topo.appendChild(fechar);
+  caixa.appendChild(topo);
+
+  const corpo = el("div", "modal-corpo");
+  desenharImagens(d, corpo, ctx);
+  desenharTranscricao(d, corpo, ctx, destaques);
+  caixa.appendChild(corpo);
+  fundo.appendChild(caixa);
+
+  const sair = () => {
+    document.removeEventListener("keydown", tecla);
+    fundo.remove();
+    document.body.classList.remove("modal-aberto");
+    if (ultimoFoco && ultimoFoco.focus) ultimoFoco.focus();
+  };
+  const tecla = (e) => { if (e.key === "Escape") sair(); };
+  fechar.onclick = sair;
+  fundo.onclick = (e) => { if (e.target === fundo) sair(); };
+  document.addEventListener("keydown", tecla);
+  document.body.appendChild(fundo);
+  document.body.classList.add("modal-aberto");
+  fechar.focus();
+}
+
+// "origem": mostra, numa tela de explicação, a(s) frase(s) do diálogo de onde o assunto saiu.
+//   origem: ["Bom dia! Tudo bem?", "Good morning! How are you?"]            (uma frase)
+//   origem: [["Bom dia!", "Good morning!"], ["Tudo bem?", "How are you?"]]   (várias)
+function desenharOrigem(p, c, ctx) {
+  if (!p.origem) return;
+  const lista = Array.isArray(p.origem[0]) ? p.origem : [p.origem];
+  const { caixa, chat } = criarCaixaConversa(p.origemRotulo || "From the dialogue");
+  caixa.classList.add("origem");
+  lista.forEach(([pt, en, es], n) => criarFala(chat, { pt, en, es, ordem: n, ctx, destaque: true }));
+  c.appendChild(caixa);
+
+  // botão(ões) para abrir o diálogo inteiro de onde as frases saíram
+  const achados = [];
+  lista.forEach(([pt]) => {
+    const d = acharDialogo(ctx.aula, pt, p.origemDialogo);
+    if (d && !achados.includes(d)) achados.push(d);
+  });
+  achados.forEach((d) => {
+    const btn = el("button", "btn-dialogo", `💬 Open the full dialogue: ${d.titulo}`);
+    btn.type = "button";
+    btn.onclick = () => abrirDialogoCompleto(d, ctx, lista.map(([pt]) => pt));
+    caixa.appendChild(btn);
+  });
+}
+
+function seloIrregular(ref, forcado) {
+  const texto = forcado === true ? (ref && ref.irreg) || "irregular" : forcado;
+  if (!texto && !(ref && ref.irreg)) return null;
+  const selo = el("span", "selo-irregular", "irregular");
+  selo.title = (typeof texto === "string" && texto) || (ref && ref.irreg) || "irregular verb";
+  return selo;
 }
 
 function desenharVerbosDaCena(p, c, ctx) {
@@ -161,15 +321,21 @@ function desenharVerbosDaCena(p, c, ctx) {
   const caixa = el("div", "tabela-scroll");
   const t = el("table");
   const cab = el("tr");
-  ["Form", "Who", "Infinitive", "Meaning", "Check"].forEach((n) => cab.appendChild(el("th", "", n)));
+  ["Infinitive", "Who", "Form", "English", "Español", "Check"].forEach((n) => cab.appendChild(el("th", "", n)));
   t.appendChild(cab);
 
   p.verbos.forEach(([forma, quem, infinitivo, significado]) => {
+    const ref = (typeof VERBOS_REF !== "undefined" && VERBOS_REF[infinitivo]) || {};
     const tr = el("tr");
-    tr.appendChild(elHTML("td", "", marcarPalavras(forma, ctx.idioma)));
+    const tdInf = el("td");
+    tdInf.appendChild(elHTML("span", "", marcarPalavras(infinitivo, ctx.idioma)));
+    const selo = seloIrregular(ref, false);
+    if (selo) { tdInf.appendChild(document.createTextNode(" ")); tdInf.appendChild(selo); }
+    tr.appendChild(tdInf);
     tr.appendChild(el("td", "", quem));
-    tr.appendChild(elHTML("td", "", marcarPalavras(infinitivo, ctx.idioma)));
+    tr.appendChild(elHTML("td", "", marcarPalavras(forma, ctx.idioma)));
     tr.appendChild(el("td", "", significado));
+    tr.appendChild(el("td", "", ref.esInf || "–"));
     const td = el("td");
     td.appendChild(linkWiktionary(infinitivo, ctx.idioma, "conjugation ↗"));
     tr.appendChild(td);
@@ -184,6 +350,7 @@ BLOCOS.cena = {
   validar(p) {
     const erros = [];
     p.falas.forEach((f, n) => {
+      if (typeof f === "string") return;     // marcador de tempo
       if (!Array.isArray(f) || f.length < 2)
         erros.push(`a fala ${n + 1} precisa ser ["quem", "texto", "tradução"]`);
     });
@@ -202,6 +369,51 @@ BLOCOS.cena = {
   },
 };
 BLOCOS.dialogo = BLOCOS.cena;
+
+// ---------- dialogos: vários diálogos numa única seção, com abas ----------
+// lista: [ { titulo, legenda, falas, verbos?, nota? }, ... ]   (mesmos campos do bloco "dialogo")
+BLOCOS.dialogos = {
+  campos: ["titulo", "lista"],
+  validar(p) {
+    const erros = [];
+    p.lista.forEach((d, n) => {
+      if (!d || !Array.isArray(d.falas) || !d.falas.length) erros.push(`o diálogo ${n + 1} precisa de 'falas'`);
+      else erros.push(...BLOCOS.cena.validar(d).map((e) => `diálogo ${n + 1}: ${e}`));
+    });
+    return erros;
+  },
+  desenhar(p, c, ctx) {
+    c.appendChild(el("h2", "", p.titulo));
+    if (p.intro) c.appendChild(elHTML("div", "texto", formatar(p.intro, ctx.idioma)));
+
+    const abas = el("div", "abas");
+    abas.setAttribute("role", "tablist");
+    const painel = el("div", "painel-dialogo");
+    const botoes = [];
+    const mostrar = (n) => {
+      botoes.forEach((b, k) => { b.setAttribute("aria-selected", String(k === n)); b.tabIndex = k === n ? 0 : -1; });
+      painel.replaceChildren();
+      const d = p.lista[n];
+      painel.appendChild(el("h3", "titulo-dialogo", d.titulo));
+      desenharImagens(d, painel, ctx);
+      desenharTranscricao(d, painel, ctx);
+      if (d.verbos && d.verbos.length) desenharVerbosDaCena(d, painel, ctx);
+      if (d.nota) painel.appendChild(elHTML("div", "nota", formatar(d.nota, ctx.idioma)));
+    };
+    p.lista.forEach((d, n) => {
+      const nome = String(d.titulo).replace(/^[^:]*:\s*/, "");
+      const b = el("button", "aba", `${n + 1} · ${nome}`);
+      b.type = "button";
+      b.setAttribute("role", "tab");
+      b.onclick = () => mostrar(n);
+      botoes.push(b);
+      abas.appendChild(b);
+    });
+    c.appendChild(abas);
+    c.appendChild(painel);
+    mostrar(0);
+  },
+};
 
 // ---------- conjugacao: tabela de verbos × pronomes ----------
 // Linhas da tabela. "a gente" copia a forma de "você" (é sempre igual).
@@ -238,42 +450,73 @@ BLOCOS.conjugacao = {
       ["eu", "voce", "voces"].forEach((k) => {
         if (!v.formas || !v.formas[k]) erros.push(`${rotulo}: falta formas.${k}`);
       });
+      (v.exemplos || []).forEach((ex, k) => {
+        if (!Array.isArray(ex) || ex.length < 2)
+          erros.push(`${rotulo}: o exemplo ${k + 1} precisa ser ["frase em português", "tradução"]`);
+      });
     });
     return erros;
   },
   desenhar(p, c, ctx) {
     c.appendChild(el("h2", "", p.titulo));
+    desenharOrigem(p, c, ctx);
     if (p.intro) c.appendChild(elHTML("p", "", formatar(p.intro, ctx.idioma)));
 
-    const caixa = el("div", "tabela-scroll");
-    const t = el("table");
-
-    // cabeçalho: um verbo por coluna
-    const cab = el("tr");
-    cab.appendChild(el("th", "", "Pronoun"));
+    // um cartão por verbo: Português à esquerda, English e Español ao lado
     p.verbos.forEach((v) => {
-      const th = el("th");
-      th.appendChild(elHTML("span", "verbo-nome", marcarPalavras(v.infinitivo, ctx.idioma)));
-      if (v.significado) th.appendChild(el("small", "", v.significado));
-      th.appendChild(linkWiktionary(v.infinitivo, ctx.idioma, "check ↗"));
-      cab.appendChild(th);
-    });
-    t.appendChild(cab);
+      const ref = (typeof VERBOS_REF !== "undefined" && VERBOS_REF[v.infinitivo]) || {};
+      const en = v.en || ref.en || [];
+      const es = v.es || ref.es || [];
+      const cartao = el("div", "verbo-cartao");
 
-    // uma linha por pronome
-    PRONOMES_CONJUGACAO.forEach((pr) => {
-      const tr = el("tr", pr.igual ? "igual" : "");
-      tr.appendChild(elHTML("td", "", formatar(pr.html, ctx.idioma)));
-      p.verbos.forEach((v) => {
+      // 1) o infinitivo, em destaque, fora da tabela
+      const topo = el("div", "verbo-topo");
+      topo.appendChild(elHTML("span", "verbo-nome", marcarPalavras(v.infinitivo, ctx.idioma)));
+      const selo = seloIrregular(ref, v.irregular);
+      if (selo) topo.appendChild(selo);
+      topo.appendChild(linkWiktionary(v.infinitivo, ctx.idioma, "check ↗"));
+      cartao.appendChild(topo);
+
+      // 2) quem  →  3) conjugação  →  4) o infinitivo nas outras línguas (no cabeçalho de cada coluna)
+      const caixa = el("div", "tabela-scroll");
+      const t = el("table", "conj");
+      const cab = el("tr");
+      cab.appendChild(el("th", "", "Who"));
+      cab.appendChild(el("th", "", "Português"));
+      const thEn = el("th");
+      thEn.appendChild(document.createTextNode("English"));
+      if (v.significado) thEn.appendChild(el("small", "", v.significado));
+      cab.appendChild(thEn);
+      const thEs = el("th");
+      thEs.appendChild(document.createTextNode("Español"));
+      if (ref.esInf || v.esInf) thEs.appendChild(el("small", "", ref.esInf || v.esInf));
+      cab.appendChild(thEs);
+      t.appendChild(cab);
+      PRONOMES_CONJUGACAO.forEach((pr, i) => {
+        const tr = el("tr", pr.igual ? "igual" : "");
+        tr.appendChild(elHTML("td", "", formatar(pr.html, ctx.idioma)));
         const td = el("td");
         td.appendChild(formaComTerminacao(v.formas[pr.chave], v.infinitivo, ctx.idioma, v.irregular));
         tr.appendChild(td);
+        tr.appendChild(el("td", "lado", en[i] || ""));
+        tr.appendChild(el("td", "lado", es[i] || ""));
+        t.appendChild(tr);
       });
-      t.appendChild(tr);
+      caixa.appendChild(t);
+      cartao.appendChild(caixa);
+      c.appendChild(cartao);
     });
 
-    caixa.appendChild(t);
-    c.appendChild(caixa);
+    // exemplos de cada verbo (a forma conjugada, entre *asteriscos*, sai em destaque)
+    if (p.verbos.some((v) => v.exemplos && v.exemplos.length)) {
+      const { caixa: cx, chat } = criarCaixaConversa("Examples");
+      let n = 0;
+      p.verbos.forEach((v) => {
+        (v.exemplos || []).forEach(([pt, en, es]) => criarFala(chat, { pt, en, es, ordem: n++, ctx, destaque: true }));
+      });
+      c.appendChild(cx);
+    }
+
     if (p.nota) c.appendChild(elHTML("div", "nota", formatar(p.nota, ctx.idioma)));
   },
 };
@@ -577,6 +820,11 @@ function validarAula(a, jaRegistradas = []) {
       falha(`${onde} (${p.tipo}): faltam os campos ${faltando.join(", ")}`);
       return;
     }
+    linhasDeOrigem(p).forEach((l) => {
+      if (!Array.isArray(l) || !l[0]) falha(`${onde} (${p.tipo}): 'origem' precisa ser ["frase", "tradução"]`);
+      else if (!acharDialogo(a, l[0], p.origemDialogo))
+        falha(`${onde} (${p.tipo}): a frase de 'origem' "${l[0]}" não aparece em nenhum diálogo desta aula`);
+    });
     if (bloco.validar) {
       try {
         bloco.validar(p).forEach((m) => falha(`${onde} (${p.tipo}): ${m}`));
