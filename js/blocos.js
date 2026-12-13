@@ -25,6 +25,7 @@ BLOCOS.teoria = {
   campos: ["titulo", "texto"],
   desenhar(p, c, ctx) {
     c.appendChild(el("h2", "", p.titulo));
+    if (p.imagem) desenharImagens(p, c, ctx);
     desenharOrigem(p, c, ctx);
     c.appendChild(elHTML("div", "texto", formatar(p.texto, ctx.idioma)));
   },
@@ -44,6 +45,7 @@ BLOCOS.frases = {
   },
   desenhar(p, c, ctx) {
     c.appendChild(el("h2", "", p.titulo));
+    if (p.imagem) desenharImagens(p, c, ctx);
     if (p.intro) c.appendChild(elHTML("p", "", formatar(p.intro, ctx.idioma)));
 
     desenharOrigem(p, c, ctx);
@@ -68,6 +70,7 @@ BLOCOS.tabela = {
   },
   desenhar(p, c, ctx) {
     c.appendChild(el("h2", "", p.titulo));
+    if (p.imagem) desenharImagens(p, c, ctx);
     desenharOrigem(p, c, ctx);
     if (p.intro) c.appendChild(elHTML("p", "", formatar(p.intro, ctx.idioma)));
 
@@ -551,9 +554,10 @@ BLOCOS.escolha = {
   exercicio: true,
   campos: ["pergunta", "opcoes", "correta"],
   validar(p) {
-    return p.opcoes.includes(p.correta)
+    const corretas = Array.isArray(p.correta) ? p.correta : [p.correta];
+    return corretas.length > 0 && corretas.every((opcao) => p.opcoes.includes(opcao))
       ? []
-      : ["'correta' precisa ser igual (letra por letra) a uma das 'opcoes'"];
+      : ["'correta' precisa ser uma opção, ou uma lista de opções, presente em 'opcoes'"];
   },
   desenhar(p, c, ctx) {
     c.appendChild(el("div", "rotulo", rotuloDe(p)));
@@ -566,7 +570,8 @@ BLOCOS.escolha = {
     embaralhar(p.opcoes).forEach((texto) => {
       const b = el("button", "opcao", texto);
       b.onclick = () => {
-        if (texto === p.correta) {
+        const corretas = Array.isArray(p.correta) ? p.correta : [p.correta];
+        if (corretas.includes(texto)) {
           b.classList.add("certa");
           caixa.querySelectorAll(".opcao").forEach((o) => (o.disabled = true));
           fb.className = "feedback mostrar ok";

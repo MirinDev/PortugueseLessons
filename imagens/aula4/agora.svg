@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" font-family="Nunito, Segoe UI, Arial, sans-serif">
+  <rect width="640" height="260" rx="14" fill="#1e1f1f"/>
+  <g fill="none" stroke="#f2eee3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <!-- calendário -->
+    <rect x="50" y="60" width="150" height="120" rx="8"/><path d="M50 95 H200"/><path d="M80 48 V72 M170 48 V72"/>
+    <!-- relógio -->
+    <circle cx="500" cy="120" r="62"/><path d="M500 120 V80 M500 120 L528 136"/>
+  </g>
+  <g fill="#f6c90e"><circle cx="85" cy="125" r="5"/><circle cx="125" cy="125" r="5"/><circle cx="165" cy="125" r="5"/><circle cx="85" cy="155" r="5"/><circle cx="125" cy="155" r="5"/><circle cx="165" cy="155" r="5"/></g>
+  <text x="125" y="215" fill="#f6c90e" font-size="22" text-anchor="middle" font-weight="800">Eu estudo.</text>
+  <text x="125" y="240" fill="#b4b1a6" font-size="17" text-anchor="middle">todo dia / sempre</text>
+  <text x="500" y="215" fill="#43d196" font-size="22" text-anchor="middle" font-weight="800">Eu estou estudando.</text>
+  <text x="500" y="240" fill="#b4b1a6" font-size="17" text-anchor="middle">agora / neste momento</text>
+  <text x="320" y="125" fill="#f2eee3" font-size="30" text-anchor="middle">≠</text>
+</svg>
