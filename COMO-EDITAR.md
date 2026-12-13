@@ -298,4 +298,6 @@ A tabela de conjugação mostra: infinitivo em destaque (fora da tabela) → Who
 
 ## Aula 4: lugares e "agora"
 
-`aulas/aula4.js` (26 telas): ir + ao/no/pra, aonde × onde, de ônibus × no ônibus, presente × estar + gerúndio, já/ainda e pretérito perfeito (regulares, fui/fiz/tive). As duas ilustrações em giz são `imagens/aula4/lugares.svg` e `agora.svg`: troque por suas próprias imagens (ou cenas) salvando com o mesmo nome, ou mude `imagem:` na tela. Os diálogos são originais; se você achar uma cena do desenho, substitua as falas de um deles mantendo o mesmo formato.
+`aulas/aula4.js` (25 telas): ir + ao/no/pra, aonde × onde, de ônibus × no ônibus, presente × estar + gerúndio, já/ainda e pretérito perfeito (regulares, fui/fiz/tive). As duas ilustrações em giz são `imagens/aula4/lugares1.svg`, `lugares2.svg`, `lugares3.svg` e `agora.svg`: troque por suas próprias imagens (ou cenas) salvando com o mesmo nome, ou mude `imagem:` na tela. Os diálogos são originais; se você achar uma cena do desenho, substitua as falas de um deles mantendo o mesmo formato.
+
+Nos exercícios `escolha`, `correta` pode ser uma lista para aceitar mais de uma resposta: `correta: ["na", "à", "pra"]`.

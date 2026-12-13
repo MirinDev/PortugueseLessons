@@ -16,31 +16,35 @@ registrarAula({
 
     {
       tipo: "dialogo",
-      titulo: "After the gym",
-      legenda: "Context: Ttrolki and Kirisita have just finished their workout at the gym. Before going their separate ways, they make plans to meet at the supermarket.",
+      titulo: "Where to?",
+      legenda: "Ttrolki and Kirisita both go to the gym today. They talk on the phone.",
       falas: [
-        ["Ttrolki", "Kirisita, você vai pra academia?", "Kirisita, are you going to the gym?"],
-        ["Kirisita", "Vou, sim! Mas eu vou passar no mercado primeiro.", "Yes, I will! But I'll stop by the market first."],
-        ["Ttrolki", "Que coincidência! Eu vou passar no mercado também. Vamos juntos?", "What a coincidence! I'm going to the market too. Shall we go together?"],
-        ["Kirisita", "Claro! E depois podemos ir para a academia juntos.", "Sure! And then we can go to the gym together."],
-        ["Ttrolki", "Combinado!", "Deal!"],
+        ["Ttrolki", "Oi, Kirisita! Você está livre agora?", "Hi, Kirisita! Are you free now?"],
+        ["Kirisita", "Estou, sim! Eu vou ao mercado primeiro. Aonde você vai?", "I am! I'm going to the supermarket first. Where are you going?"],
+        ["Ttrolki", "Eu vou pra academia, mas antes eu vou passar na padaria.", "I'm going to the gym, but first I'm going to stop by the bakery."],
+        ["Kirisita", "Que coincidência! Eu também vou pra academia, depois de ir no mercado.", "What a coincidence! I'm also going to the gym, after going to the supermarket."],
+        ["Ttrolki", "Então a gente se encontra lá! Eu ainda estou em casa.", "Then we'll meet there! I'm still at home."],
+        "Ten minutes later",
+        ["Kirisita", "Alô, Ttrolki! Você está onde?", "Hello, Ttrolki! Where are you?"],
+        ["Ttrolki", "Eu estou na padaria. Vem pra cá!", "I'm at the bakery. Come here!"],
+        ["Kirisita", "Tá bom! Eu já estou indo.", "Okay! I'm already on my way."],
       ],
       verbos: [
-        ["está", "você", "estar", "to be"],
+        ["vou", "eu", "ir", "to go"],
+        ["vai", "você", "ir", "to go"],
+        ["vou passar", "eu", "passar", "to stop by / to pass"],
         ["estou", "eu", "estar", "to be"],
-        ["vou passar", "eu", "ir + passar", "I'm going to stop by"],
-        ["vamos", "a gente / nós", "ir", "we go / let's"],
-        ["se encontra", "a gente", "encontrar-se", "meet each other"],
+        ["está", "você", "estar", "to be"],
       ],
-      nota: "<b>Vou passar</b> = I'm going to stop by. <b>Primeiro</b> = first. <b>Depois de ir no mercado</b> = after going to the supermarket.",
+      nota: "<b>Vou passar</b> = “I'm going to stop by” (ir + infinitive, as in lesson 3). <b>Depois de ir</b> = “after going”: after <b>depois de</b> the verb stays in the infinitive. <b>A gente se encontra lá</b> = “we meet there”. <b>Alô</b> is how you answer a phone call. <b>Tá bom</b> = “okay” (<b>tá</b> is the everyday short form of <b>está</b>).",
     },
 
     {
       tipo: "tabela",
       titulo: "Going to a place: ao, no, pra",
-      imagem: "lugares.svg",
-      legenda: "Three moments: being at a place, going towards it, and entering it.",
-      origem: [["Kirisita, você está livre depois da academia?", "Kirisita, are you free after the gym?"], ["Estou, sim! Mas eu vou passar no mercado primeiro.", "Yes, I am! But I'm going to stop by the supermarket first."], ["Que coincidência! Eu vou passar no mercado também. Vamos nos encontrar lá?", "What a coincidence! I'm going to stop by the supermarket too. Shall we meet there?"], ["A gente se encontra na entrada.", "We'll meet at the entrance."], ["Combinado! Até daqui a pouco.", "It's a plan! See you in a bit."]],
+      imagem: ["lugares1.svg", "lugares2.svg", "lugares3.svg"],
+      legenda: "1: being at a place. 2: on the way (ir + a / para). 3: going in (ir + no / na).",
+      origem: [["Eu vou ao mercado primeiro.", "I'm going to the supermarket first."], ["Eu vou pra academia, mas antes eu vou passar na padaria.", "I'm going to the gym, but first I'm going to stop by the bakery."], ["Eu também vou pra academia, depois de ir no mercado.", "I'm also going to the gym, after going to the supermarket."], ["Eu estou na padaria.", "I'm at the bakery."], ["Vem pra cá!", "Come here!"]],
       intro: "After <b>ir</b> (to go) you will hear three little words for the same idea, and all of them sound natural. They also merge with the word for “the” (<b>o / a</b>): you have to recognize every version.",
       colunas: ["Português", "Made of", "English", "Español"],
       linhas: [
@@ -59,7 +63,7 @@ registrarAula({
     {
       tipo: "frases",
       titulo: "Aonde? Onde?",
-      origem: [["Laurie, você vai pra casa da Olga hoje?", "Laurie, are you going to Olga's house today?"], ["Eu estou indo pra lá agora.", "I'm going there now."]],
+      origem: [["Aonde você vai?", "Where are you going?"], ["Você está onde?", "Where are you?"]],
       itens: [
         ["Aonde você vai?", "Where are you going?", "{{aonde}} = to where. It goes with {{ir}}: movement."],
         ["Você está onde?", "Where are you?", "{{onde}} = where. It goes with {{estar}}: a place where you are."],
@@ -71,56 +75,55 @@ registrarAula({
     {
       tipo: "escolha",
       rotulo: "Practice",
-      pergunta: "Complete: “Eu vou ___ padaria.” Select a natural option.",
-      opcoes: ["na", "à", "pra", "em"],
-      correta: ["na", "à", "pra"],
-      dica: "Padaria is feminine. Try em + a, a + a, or para + a.",
-      explicacao: "All three are natural in Brazilian Portuguese: {{na padaria}} (em + a), {{à padaria}} (a + a), and {{pra padaria}} (para + a)."
+      pergunta: "Complete: “Eu vou ___ padaria.”",
+      opcoes: ["na", "à", "pra", "para a", "em", "de"],
+      correta: ["na", "à", "pra", "para a"],
+      dica: "Going to a place: em + a, a + a or para + a all work. Not just “em” or “de”.",
+      explicacao: "All natural: {{Eu vou na padaria}} (em + a), {{Eu vou à padaria}} (a + a), {{Eu vou pra padaria}} (para + a)."
     },
 
     {
       tipo: "ordenar",
       rotulo: "Practice",
-      pergunta: "Say: “I'm going to Olga's house.”",
-      palavras: ["Eu", "vou", "pra", "casa", "da", "Olga."],
-      alternativas: ["Eu vou na casa da Olga.", "Eu vou à casa da Olga."],
-      explicacao: "Eu vou pra casa da Olga."
+      pergunta: "Say: “I'm going to Kirisita's house.”",
+      palavras: ["Eu", "vou", "pra", "casa", "da", "Kirisita."],
+      alternativas: ["Eu vou na casa da Kirisita.", "Eu vou à casa da Kirisita."],
+      explicacao: "Eu vou pra casa da Kirisita."
     },
 
     {
       tipo: "dialogo",
-      titulo: "Are you free this weekend?",
-      legenda: "Ttrolki calls Kirisita to ask what she is doing. He invites her to a barbecue with today's group: Alu, Laurie, Olga, DennisDev and pão will be there too.",
+      titulo: "What are you doing?",
+      legenda: "Ttrolki is at home making a barbecue. He calls Kirisita.",
       falas: [
         ["Ttrolki", "Oi, Kirisita! O que você está fazendo?", "Hi, Kirisita! What are you doing?"],
-        ["Kirisita", "Oi! Nada. Estou livre. E você?", "Hi! Nothing right now. I'm free. And you?"],
-        ["Ttrolki", "Também estou livre. Você quer vir a um churrasco comigo?", "I'm free too. Do you want to come to a barbecue with me?"],
-        ["Kirisita", "Quero! Quem vai?", "I do! Who's going?"],
-        ["Ttrolki", "Alu, Laurie, Olga, DennisDev e pão também vão. Vai ser lá em casa!", "Alu, Laurie, Olga, DennisDev and pão are coming too. It'll be at my place!"],
-        ["Kirisita", "Que legal! Que horas?", "Great! What time?"],
-        ["Ttrolki", "Às sete. Te espero lá!", "At seven. I'll be waiting for you!"],
+        ["Kirisita", "Oi, Ttrolki! Eu estou livre agora. Eu estou só descansando.", "Hi, Ttrolki! I'm free now. I'm just resting."],
+        ["Ttrolki", "Que bom! Eu estou fazendo um churrasco. Vem pra cá!", "Great! I'm making a barbecue. Come over!"],
+        ["Kirisita", "Você sempre faz a carne?", "Do you always make the meat?"],
+        ["Ttrolki", "Não! Normalmente eu faço a salada, mas hoje eu estou fazendo a carne.", "No! Normally I make the salad, but today I'm making the meat."],
+        ["Kirisita", "Que legal! Eu já estou indo!", "How nice! I'm already on my way!"],
       ],
       verbos: [
         ["está fazendo", "você", "fazer", "to do / to make"],
+        ["estou fazendo", "eu", "fazer", "to do / to make"],
+        ["faz", "você", "fazer", "to do / to make"],
+        ["faço", "eu", "fazer", "to do / to make"],
+        ["estou descansando", "eu", "descansar", "to rest"],
         ["estou", "eu", "estar", "to be"],
-        ["quer", "você", "querer", "to want"],
-        ["quero", "eu", "querer", "I want to"],
-        ["vai", "você / ele", "ir", "to go"],
-        ["vão", "eles", "ir", "to go"],
       ],
-      nota: "<b>Você quer vir?</b> = Do you want to come? <b>Churrasco</b> = barbecue / cookout.",
+      nota: "<b>Estou livre</b> = I'm free (available). <b>Só</b> = just / only. <b>Normalmente</b> = normally. <b>Fazer um churrasco</b> = to have a barbecue.",
     },
 
     {
       tipo: "tabela",
       titulo: "What is happening now: estar + gerúndio",
-      origem: [["Oi, Kirisita! O que você está fazendo?", "Hi, Kirisita! What are you doing?"], ["Oi! Nada agora. Estou livre. E você?", "Hi! Nothing right now. I'm free. And you?"], ["Também estou livre. Você quer vir a um churrasco comigo?", "I'm free too. Do you want to come to a barbecue with me?"]],
+      origem: [["O que você está fazendo?", "What are you doing?"], ["Eu estou só descansando.", "I'm just resting."], ["Eu estou fazendo um churrasco.", "I'm making a barbecue."], ["Eu já estou indo!", "I'm already on my way!"]],
       intro: "To say what is happening <b>right now</b>, use <b>estar</b> + a verb ending in <b>-ndo</b>. This verb form is called the <b>gerúndio</b>. Only <b>estar</b> changes; the gerúndio stays the same.",
       colunas: ["Português", "English", "Español"],
       linhas: [
-        ["{{Eu estou}} estudando.", "I am studying.", "Estoy estudiando."],
+        ["{{Eu estou}} descansando.", "I am resting.", "Estoy descansando."],
         ["O que {{você está}} fazendo?", "What are you doing?", "¿Qué estás haciendo?"],
-        ["{{A gente está}} cozinhando.", "We are cooking.", "Estamos cocinando."],
+        ["{{A gente está}} fazendo um churrasco.", "We are making a barbecue.", "Estamos haciendo un asado."],
         ["{{Vocês estão}} chegando?", "Are you (all) arriving?", "¿Ustedes están llegando?"],
       ],
       nota: "In speech, <b>estou</b> becomes <b>tô</b> and <b>está</b> becomes <b>tá</b>: <b>Eu tô estudando. Você tá fazendo o quê?</b> Both ways are natural.",
@@ -133,7 +136,7 @@ registrarAula({
       colunas: ["Português", "English", "Español"],
       linhas: [
         ["{{estudar}} → estudando", "studying", "estudiando"],
-        ["{{cozinhar}} → cozinhando", "cooking", "cocinando"],
+        ["{{descansar}} → descansando", "resting", "descansando"],
         ["{{comer}} → comendo", "eating", "comiendo"],
         ["{{fazer}} → fazendo", "doing / making", "haciendo"],
         ["{{abrir}} → abrindo", "opening", "abriendo"],
@@ -147,13 +150,13 @@ registrarAula({
       titulo: "Present or estar + gerúndio?",
       imagem: "agora.svg",
       legenda: "Left: what you do in general. Right: what you are doing now.",
-      origem: [["Oi, Kirisita! O que você está fazendo?", "Hi, Kirisita! What are you doing?"], ["Ela está cozinhando. A gente vai comer lasanha!", "She's cooking. We're going to eat lasagna!"]],
+      origem: [["Você sempre faz a carne?", "Do you always make the meat?"], ["Normalmente eu faço a salada, mas hoje eu estou fazendo a carne.", "Normally I make the salad, but today I'm making the meat."], ["O que você está fazendo?", "What are you doing?"]],
       intro: "Both are called “present”, but they say different things. The simple present is for habits, routines and facts. <b>Estar + gerúndio</b> is for what is happening now, or around now.",
       colunas: ["Português", "When", "English", "Español"],
       linhas: [
-        ["Você {{cozinha}} todo dia?", "routine / habit", "Do you cook every day?", "¿Cocinas todos los días?"],
-        ["Hoje eu {{estou cozinhando}}.", "now / these days", "Today I'm cooking.", "Hoy estoy cocinando."],
-        ["Normalmente eu {{como}} na rua.", "what you usually do", "Normally I eat out.", "Normalmente como en la calle."],
+        ["Você sempre {{faz}} a carne?", "routine / habit", "Do you always make the meat?", "¿Siempre haces la carne?"],
+        ["Normalmente eu {{faço}} a salada.", "what you usually do", "Normally I make the salad.", "Normalmente hago la ensalada."],
+        ["Hoje eu {{estou fazendo}} a carne.", "now / these days", "Today I'm making the meat.", "Hoy estoy haciendo la carne."],
         ["O que você {{faz}}?", "your job, in general", "What do you do (for a living)?", "¿A qué te dedicas?"],
         ["O que você {{está fazendo}}?", "right now", "What are you doing (right now)?", "¿Qué estás haciendo?"],
       ],
@@ -182,12 +185,12 @@ registrarAula({
     {
       tipo: "dialogo",
       titulo: "On the way",
-      legenda: "Kirisita and Laurie plan to meet at Olga's.",
+      legenda: "Kirisita and DennisDev are going to Ttrolki's barbecue.",
       falas: [
-        ["Kirisita", "Laurie, você vai pra casa da Olga hoje?", "Laurie, are you going to Olga's house today?"],
-        ["Laurie", "Vou, sim! Eu já estou no ônibus. Eu estou indo pra lá agora.", "Yes, I am! I'm already on the bus. I'm going there now."],
-        ["Kirisita", "Eu vou de carro, depois do trabalho. O que a Olga está fazendo?", "I'm going by car, after work. What is Olga doing?"],
-        ["Laurie", "Ela está cozinhando. A gente vai comer lasanha!", "She's cooking. We're going to eat lasagna!"],
+        ["Kirisita", "DennisDev, você vai pra casa do Ttrolki hoje?", "DennisDev, are you going to Ttrolki's house today?"],
+        ["DennisDev", "Vou, sim! Eu já estou no ônibus. Eu estou indo pra lá agora.", "Yes, I am! I'm already on the bus. I'm going there now."],
+        ["Kirisita", "Eu vou de carro, depois do trabalho. O que o Ttrolki está fazendo?", "I'm going by car, after work. What is Ttrolki doing?"],
+        ["DennisDev", "Ele está fazendo um churrasco. A gente vai comer muita carne!", "He's making a barbecue. We're going to eat a lot of meat!"],
         ["Kirisita", "Que delícia! Eu já estou saindo do trabalho!", "How delicious! I'm already leaving work!"],
       ],
       verbos: [
@@ -195,8 +198,7 @@ registrarAula({
         ["vou", "eu", "ir", "to go"],
         ["estou indo", "eu", "ir", "to go"],
         ["estou saindo", "eu", "sair", "to leave / to go out"],
-        ["está fazendo", "ela", "fazer", "to do / to make"],
-        ["está cozinhando", "ela", "cozinhar", "to cook"],
+        ["está fazendo", "ele", "fazer", "to do / to make"],
       ],
       nota: "<b>Vou, sim!</b> = “Yes, I am!”: the verb alone is a full answer. <b>Ir pra lá</b> = to go there.",
     },
@@ -216,7 +218,7 @@ registrarAula({
     {
       tipo: "frases",
       titulo: "Já and ainda",
-      origem: [["Eu já estou saindo do trabalho!", "I'm already leaving work!"], ["Eu estou indo pra lá agora.", "I'm going there now."], ["Eu já estou no ônibus.", "I'm already on the bus."]],
+      origem: [["Eu ainda estou em casa.", "I'm still at home."], ["Eu já estou indo.", "I'm already on my way."], ["Eu já estou no ônibus.", "I'm already on the bus."]],
       itens: [
         ["Eu ainda estou em casa.", "I'm still at home.", "{{ainda}} = still."],
         ["Eu já estou indo.", "I'm already on my way.", "{{já}} = already. Very common when you are about to arrive."],
@@ -259,14 +261,15 @@ registrarAula({
     {
       tipo: "dialogo",
       titulo: "Yesterday",
-      legenda: "Kirisita asks Olga about her day off.",
+      legenda: "Kirisita asks Pão about his day off.",
       falas: [
-        ["Kirisita", "Oi, Olga! O que você fez ontem?", "Hi, Olga! What did you do yesterday?"],
-        ["Olga", "Ontem eu fui à casa dos meus pais. A gente fez um churrasco!", "Yesterday I went to my parents' house. We had a barbecue!"],
+        ["Kirisita", "Oi, Pão! O que você fez ontem?", "Hi, Pão! What did you do yesterday?"],
+        ["Pão", "Ontem eu fui à casa dos meus pais. A gente fez um churrasco!", "Yesterday I went to my parents' house. We had a barbecue!"],
         ["Kirisita", "Que legal! Seus irmãos foram também?", "How nice! Did your brothers go too?"],
-        ["Olga", "Foram, sim! Meu irmão cozinhou e eu comi demais.", "Yes, they did! My brother cooked and I ate too much."],
-        ["Kirisita", "Eu não fui. Fiquei em casa e aprendi português até tarde.", "I didn't go. I stayed home and studied Portuguese until late."],
-        ["Olga", "Que pena! Você terminou tudo?", "What a pity! Did you finish everything?"],
+        ["Pão", "Foram, sim! Meu irmão cozinhou e eu comi demais.", "Yes, they did! My brother cooked and I ate too much."],
+        ["Pão", "E você? Foi trabalhar?", "And you? Did you go to work?"],
+        ["Kirisita", "Eu não fui. Eu tive muito trabalho e estudei português até tarde.", "I didn't go. I had a lot of work and I studied Portuguese until late."],
+        ["Pão", "Que pena! Você terminou tudo?", "What a pity! Did you finish everything?"],
         ["Kirisita", "Terminei, sim! Hoje eu estou livre.", "I did! Today I'm free."],
       ],
       verbos: [
@@ -277,23 +280,23 @@ registrarAula({
         ["cozinhou", "ele", "cozinhar", "to cook"],
         ["comi", "eu", "comer", "to eat"],
         ["tive", "eu", "ter", "to have"],
-        ["aprendi português", "eu", "aprender português", "to learn Portuguese"],
+        ["estudei", "eu", "estudar", "to study"],
         ["terminou", "você", "terminar", "to finish"],
       ],
-      nota: "<b>Comer demais</b> = to eat too much. <b>Até tarde</b> = until late. <b>Foram, sim!</b> = “Yes, they did!”: the verb alone is a full answer, as in <b>Vou, sim!</b>",
+      nota: "<b>Comer demais</b> = to eat too much. <b>Até tarde</b> = until late. <b>Foram, sim!</b> = “Yes, they did!”: the verb alone is a full answer, as in <b>Vou, sim!</b> <b>Foi trabalhar?</b> = “Did you go to work?” (ir + infinitive).",
     },
 
     {
       tipo: "tabela",
       titulo: "The past: regular verbs",
-      origem: [["Ontem eu fui à casa dos meus pais. A gente fez um churrasco!", "Yesterday I went to my parents' house. We had a barbecue!"], ["Eu não fui. Fiquei em casa e aprendi português até tarde.", "I didn't go. I stayed home and studied Portuguese until late."], ["Meu irmão cozinhou e eu comi demais.", "My brother cooked and I ate too much."], ["Você terminou tudo?", "Did you finish everything?"], ["Terminei, sim!", "I did!"]],
+      origem: [["Eu tive muito trabalho e estudei português até tarde.", "I had a lot of work and I studied Portuguese until late."], ["Meu irmão cozinhou e eu comi demais.", "My brother cooked and I ate too much."], ["Você terminou tudo?", "Did you finish everything?"], ["Terminei, sim!", "I did!"]],
       intro: "To talk about something that is <b>finished</b> (yesterday, last week), use the <b>pretérito perfeito</b>. The ending shows who: <b>-ar</b> verbs end in <b>-ei, -ou, -ou, -aram</b>; <b>-er</b> and <b>-ir</b> verbs end in <b>-i, -eu, -eu, -eram / -iram</b>. <b>A gente</b> takes the <b>você</b> form.",
       colunas: ["Português", "English", "Español"],
       linhas: [
-        ["{{Eu estudei}} até tarde.", "I studied until late.", "Estudié hasta tarde."],
-        ["{{Você estudou}} ontem?", "Did you study yesterday?", "¿Estudiaste ayer?"],
-        ["{{A gente estudou}} junto.", "We studied together.", "Estudiamos juntos."],
-        ["{{Vocês estudaram}} muito.", "You (all) studied a lot.", "Estudiaron mucho."],
+        ["{{Eu estudei}} português até tarde.", "I studied Portuguese until late.", "Estudié portugués hasta tarde."],
+        ["{{Você estudou}} português ontem?", "Did you study Portuguese yesterday?", "¿Estudiaste portugués ayer?"],
+        ["{{A gente estudou}} português junto.", "We studied Portuguese together.", "Estudiamos portugués juntos."],
+        ["{{Vocês estudaram}} português.", "You (all) studied Portuguese.", "Estudiaron portugués."],
         ["{{Eu comi}} demais.", "I ate too much.", "Comí demasiado."],
         ["{{Você comeu}} carne?", "Did you eat meat?", "¿Comiste carne?"],
         ["{{A gente comeu}} pizza.", "We ate pizza.", "Comimos pizza."],
@@ -305,7 +308,7 @@ registrarAula({
     {
       tipo: "tabela",
       titulo: "The past: ir, fazer, ter",
-      origem: [["Oi, Olga! O que você fez ontem?", "Hi, Olga! What did you do yesterday?"], ["Ontem eu fui à casa dos meus pais. A gente fez um churrasco!", "Yesterday I went to my parents' house. We had a barbecue!"], ["Seus irmãos foram também?", "Did your brothers go too?"], ["Eu não fui. Fiquei em casa e aprendi português até tarde.", "I didn't go. I stayed home and studied Portuguese until late."]],
+      origem: [["O que você fez ontem?", "What did you do yesterday?"], ["Ontem eu fui à casa dos meus pais.", "Yesterday I went to my parents' house."], ["A gente fez um churrasco!", "We had a barbecue!"], ["Seus irmãos foram também?", "Did your brothers go too?"], ["Eu tive muito trabalho e estudei português até tarde.", "I had a lot of work and I studied Portuguese until late."]],
       intro: "Three verbs you already use have <b>irregular</b> past forms, and they are everywhere: <b>ir</b> → fui, <b>fazer</b> → fiz, <b>ter</b> → tive. Learn them as they are.",
       colunas: ["Português", "English", "Español"],
       linhas: [
@@ -331,10 +334,10 @@ registrarAula({
       intro: "The four ways to talk about time that you have now, with the same verb:",
       colunas: ["Português", "When", "English", "Español"],
       linhas: [
-        ["Todo dia eu {{estudo}}.", "habit", "Every day I study.", "Todos los días estudio."],
-        ["Ontem eu {{estudei}}.", "finished, past", "Yesterday I studied.", "Ayer estudié."],
-        ["Agora eu {{estou estudando}}.", "right now", "Right now I'm studying.", "Ahora estoy estudiando."],
-        ["Amanhã eu {{vou estudar}}.", "future", "Tomorrow I'm going to study.", "Mañana voy a estudiar."],
+        ["Todo dia eu {{estudo}} português.", "habit", "Every day I study Portuguese.", "Todos los días estudio portugués."],
+        ["Ontem eu {{estudei}} português.", "finished, past", "Yesterday I studied Portuguese.", "Ayer estudié portugués."],
+        ["Agora eu {{estou estudando}} português.", "right now", "Right now I'm studying Portuguese.", "Ahora estoy estudiando portugués."],
+        ["Amanhã eu {{vou estudar}} português.", "future", "Tomorrow I'm going to study Portuguese.", "Mañana voy a estudiar portugués."],
       ],
       nota: "Past time words: <b>ontem</b> (yesterday), <b>anteontem</b> (the day before yesterday), <b>ontem à noite</b> (last night), <b>semana passada</b> (last week).",
     },
@@ -361,10 +364,10 @@ registrarAula({
     {
       tipo: "ordenar",
       rotulo: "Practice",
-      pergunta: "Say: “Yesterday I studied until late.”",
-      palavras: ["Ontem", "eu", "estudei", "até", "tarde."],
-      alternativas: ["Eu estudei até tarde ontem."],
-      explicacao: "Ontem eu estudei até tarde."
+      pergunta: "Say: “Yesterday I studied Portuguese until late.”",
+      palavras: ["Ontem", "eu", "estudei", "português", "até", "tarde."],
+      alternativas: ["Eu estudei português até tarde ontem."],
+      explicacao: "Ontem eu estudei português até tarde."
     },
 
     {
@@ -375,8 +378,8 @@ registrarAula({
           <li>Going: <b>ir</b> + <b>ao / à</b>, <b>no / na</b> or <b>pra / pro</b>. Being: <b>estar</b> + <b>em / no / na</b>.</li>
           <li><b>Aonde</b> goes with <b>ir</b>; <b>onde</b> goes with <b>estar</b> and <b>morar</b>.</li>
           <li>How you go: <b>de</b> carro, <b>de</b> ônibus, <b>a</b> pé. Where you are: <b>no</b> ônibus.</li>
-          <li><b>Estar + gerúndio</b> = happening now: <b>estou estudando</b>, <b>está cozinhando</b>. In speech: <b>tô</b>, <b>tá</b>.</li>
-          <li>Simple present = habits and facts: <b>Você cozinha todo dia?</b> <b>O que você faz?</b> (job).</li>
+          <li><b>Estar + gerúndio</b> = happening now: <b>estou descansando</b>, <b>está fazendo</b>. In speech: <b>tô</b>, <b>tá</b>.</li>
+          <li>Simple present = habits and facts: <b>Normalmente eu faço a salada.</b> <b>O que você faz?</b> (job).</li>
           <li>Past (finished): <b>estudei, estudou, estudaram</b>; <b>comi, comeu, comeram</b>. Irregular: <b>fui</b>, <b>fiz</b>, <b>tive</b>. <b>A gente</b> uses the <b>você</b> form.</li>
           <li><b>Já</b> = already, <b>ainda</b> = still, <b>ainda não</b> = not yet.</li>
         </ul>

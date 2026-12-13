@@ -554,10 +554,10 @@ BLOCOS.escolha = {
   exercicio: true,
   campos: ["pergunta", "opcoes", "correta"],
   validar(p) {
-    const corretas = Array.isArray(p.correta) ? p.correta : [p.correta];
-    return corretas.length > 0 && corretas.every((opcao) => p.opcoes.includes(opcao))
+    // "correta" pode ser um texto ou uma lista de textos (várias respostas certas)
+    return [].concat(p.correta).every((x) => p.opcoes.includes(x))
       ? []
-      : ["'correta' precisa ser uma opção, ou uma lista de opções, presente em 'opcoes'"];
+      : ["'correta' precisa ser igual (letra por letra) a uma (ou a cada uma) das 'opcoes'"];
   },
   desenhar(p, c, ctx) {
     c.appendChild(el("div", "rotulo", rotuloDe(p)));
@@ -570,8 +570,7 @@ BLOCOS.escolha = {
     embaralhar(p.opcoes).forEach((texto) => {
       const b = el("button", "opcao", texto);
       b.onclick = () => {
-        const corretas = Array.isArray(p.correta) ? p.correta : [p.correta];
-        if (corretas.includes(texto)) {
+        if ([].concat(p.correta).includes(texto)) {
           b.classList.add("certa");
           caixa.querySelectorAll(".opcao").forEach((o) => (o.disabled = true));
           fb.className = "feedback mostrar ok";

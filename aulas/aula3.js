@@ -157,8 +157,8 @@ registrarAula({
       tipo: "escolha",
       rotulo: "Practice",
       pergunta: "Complete: “Eu vou ___ casa agora.”",
-      opcoes: ["pra", "em", "de"],
-      correta: "pra",
+      opcoes: ["pra", "para", "em", "de"],
+      correta: ["pra", "para"],
       dica: "Going to a place.",
       explicacao: "{{Eu vou pra casa}}. For where you are: {{Eu estou em casa}}."
     },
